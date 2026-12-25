@@ -1,0 +1,8 @@
+{
+  "name": "qasim-skills",
+  "version": "1.0.0",
+  "description": "One bundle of free open-source skills for Claude, Claude Code and Codex: content, video, animation, 3D, games, web, design, code, research, security and trading, with a dispatcher that picks the right ones. Say \"use all the required skills\".",
+  "author": {
+    "name": "Qasim Raza Malik"
+  }
+}

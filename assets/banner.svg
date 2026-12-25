@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" font-family="Segoe UI, Inter, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="0.55" stop-color="#121a33"/>
+      <stop offset="1" stop-color="#1a1030"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7c5cff"/>
+      <stop offset="0.5" stop-color="#4da3ff"/>
+      <stop offset="1" stop-color="#2de2b6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" rx="18" fill="url(#bg)"/>
+  <g opacity="0.14" stroke="#7c5cff" stroke-width="1.2">
+    <circle cx="1030" cy="80" r="150" fill="none"/>
+    <circle cx="1030" cy="80" r="100" fill="none"/>
+    <circle cx="1030" cy="80" r="52" fill="none"/>
+  </g>
+  <rect x="64" y="70" width="58" height="58" rx="14" fill="none" stroke="url(#accent)" stroke-width="3"/>
+  <path d="M78 99 l12 12 l24 -26" fill="none" stroke="#2de2b6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="146" y="104" font-size="52" font-weight="800" fill="#ffffff">qasim-skills</text>
+  <text x="148" y="150" font-size="23" font-weight="500" fill="#aeb6d8">One bundle of free, open-source Agent Skills for Claude, Claude Code and Codex</text>
+  <g font-size="19" font-weight="600">
+    <rect x="148" y="186" width="252" height="40" rx="20" fill="#7c5cff22" stroke="#7c5cff" stroke-width="1.5"/>
+    <text x="168" y="212" fill="#cdbcff">"use all the required skills"</text>
+    <rect x="416" y="186" width="150" height="40" rx="20" fill="#2de2b622" stroke="#2de2b6" stroke-width="1.5"/>
+    <text x="436" y="212" fill="#8ff0d6">163 core skills</text>
+    <rect x="582" y="186" width="156" height="40" rx="20" fill="#4da3ff22" stroke="#4da3ff" stroke-width="1.5"/>
+    <text x="602" y="212" fill="#b6dcff">10 add-on packs</text>
+  </g>
+  <text x="148" y="268" font-size="17" fill="#6b739a">video · animation · 3D · games · web · design · code · research · security · trading · content</text>
+</svg>
