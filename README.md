@@ -4,7 +4,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/license-MIT-7c5cff">
-  <img src="https://img.shields.io/badge/core%20skills-163-2de2b6">
+  <img src="https://img.shields.io/badge/core%20skills-169-2de2b6">
   <img src="https://img.shields.io/badge/add--on%20packs-10-4da3ff">
   <img src="https://img.shields.io/badge/works%20in-Claude%20%7C%20Claude%20Code%20%7C%20Codex-0b1020">
   <img src="https://img.shields.io/badge/cost-%240%20free%20%26%20open--source-2de2b6">
@@ -47,12 +47,12 @@ You never have to remember skill names. Say **"use all the required skills"** (o
                         └───────────────┬───────────────┘
             ┌───────────────────────────┼───────────────────────────┐
             ▼                           ▼                           ▼
-   skills/  (163 core)          packs/  (opt-in)             LAPTOP programs
+   skills/  (169 core)          packs/  (opt-in)             LAPTOP programs
    one best skill per need      opened only when the         Blender, FFmpeg, REA…
    always available             task needs that domain       run locally when needed
 ```
 
-- **`skills/`** &mdash; 163 curated skills, one best per need, always available.
+- **`skills/`** &mdash; 169 curated skills, one best per need, always available.
 - **`packs/`** &mdash; large domain packs (cybersecurity, gamedev, context-engineering…). **Not** always-on; the dispatcher opens a pack's `INDEX.md` only when that domain comes up, so your sessions stay fast and fit Codex's skill-list budget.
 
 ## ⭐ Most important skills
@@ -105,7 +105,7 @@ Then, in any of them: **"use all the required skills"** + your task.
 
 ## What's inside
 
-**163 core skills**, grouped:
+**169 core skills**, grouped:
 
 - **Content & social** — LinkedIn (12), Instagram (13), humanizer, ai-slop-detector, hooks, repurposing
 - **Video & animation** — explainer, documentary, cinematic, motion graphics, Zack D, Kurzgesagt, Vox, claymation, C++ 3D styles, ffmpeg, video-use

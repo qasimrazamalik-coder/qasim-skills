@@ -66,3 +66,15 @@ This bundle stands on the work of many open-source authors. Thank you.
 | reverse-api-engineer/reverse-engineer-anything | REA upstream (see upstream) |
 
 Licence texts, where provided, are in `licenses/` and inside each skill folder. The roblox skill pack was left out of this public repo because its upstream ships no licence.
+
+## Added skills (v1.1)
+
+| Source repo | Licence |
+|---|---|
+| https://github.com/xikhar/pixelcore | MIT |
+| https://github.com/estevanhernandez-stack-ed/vibe-Keystone | MIT |
+| https://github.com/priyansh985/vibe-os | MIT |
+| https://github.com/LucioB16/prompt-optimizer-skill | MIT |
+| https://github.com/sai2fast/zword | Apache-2.0 |
+
+> Sculta (wrong-nebula/sculta) is GPL-3.0 and is intentionally not redistributed here; install it from its own repo.

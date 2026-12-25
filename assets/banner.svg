@@ -25,7 +25,7 @@
     <rect x="148" y="186" width="252" height="40" rx="20" fill="#7c5cff22" stroke="#7c5cff" stroke-width="1.5"/>
     <text x="168" y="212" fill="#cdbcff">"use all the required skills"</text>
     <rect x="416" y="186" width="150" height="40" rx="20" fill="#2de2b622" stroke="#2de2b6" stroke-width="1.5"/>
-    <text x="436" y="212" fill="#8ff0d6">163 core skills</text>
+    <text x="436" y="212" fill="#8ff0d6">169 core skills</text>
     <rect x="582" y="186" width="156" height="40" rx="20" fill="#4da3ff22" stroke="#4da3ff" stroke-width="1.5"/>
     <text x="602" y="212" fill="#b6dcff">10 add-on packs</text>
   </g>
