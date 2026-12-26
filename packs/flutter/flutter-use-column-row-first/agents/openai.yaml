@@ -1,0 +1,4 @@
+interface:
+  display_name: "Responsive Flutter Layouts"
+  short_description: "Adapt Flutter screens to resizing, keyboards and folds"
+  default_prompt: "Use $flutter-use-column-row-first to adapt this Flutter screen and verify live resizing preserves state."

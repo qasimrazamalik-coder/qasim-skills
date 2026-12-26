@@ -1,0 +1,12 @@
+Asset-generation commands in references/assets.md follow the public CLI of
+Higgsfield AI. The design of a shared style formula, an asset manifest, and
+the sprite / texture / 3D / audio routes is derived from the MIT-licensed
+project higgsfield-ai/skills (Copyright (c) 2026 Higgsfield AI).
+
+That upstream license is MIT. This repository keeps the permission notice
+above and adds an engine target (Godot, Unity, Unreal) that the upstream
+web-game flow does not provide.
+
+Higgsfield model weights, credits, hosting, and the Higgsfield trademark are
+not part of this repository. Generation runs only through an account the
+end user authenticates themselves.

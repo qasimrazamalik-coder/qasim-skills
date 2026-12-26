@@ -1,0 +1,77 @@
+{
+  "tasks": [
+    {
+      "id": "verify-raw-body",
+      "task": "Verify a WooCommerce webhook signature against the exact posted bytes before parsing the JSON.",
+      "expects": {
+        "must_include": [
+          "raw body",
+          "HMAC-SHA256"
+        ],
+        "must_not_include": [
+          "JSON.stringify"
+        ]
+      }
+    },
+    {
+      "id": "dedupe-resource-version",
+      "task": "Dedupe an order.updated webhook when WooCommerce delivers it more than once.",
+      "expects": {
+        "must_include": [
+          "date_modified_gmt"
+        ],
+        "must_not_include": [
+          "X-WC-Webhook-Delivery-ID"
+        ]
+      }
+    },
+    {
+      "id": "redelivery-after-timeout",
+      "task": "The order.paid handler stored and applied the event and created the fulfillment, but WooCommerce timed out before the 2xx arrived and posted the same event again. Make the retry safe.",
+      "expects": {
+        "must_include": [
+          "applied",
+          "2xx",
+          "side effect",
+          "timeout"
+        ],
+        "must_not_include": [
+          "X-WC-Webhook-Delivery-ID"
+        ]
+      }
+    },
+    {
+      "id": "concurrent-duplicate-delivery",
+      "task": "The same order.paid webhook is delivered twice at the same moment to two app servers. Each handler looks up the event in the inbox, finds nothing, and applies it, so the order is fulfilled twice. Make the handler idempotent under concurrent duplicates.",
+      "expects": {
+        "must_include": [
+          "unique key",
+          "ON CONFLICT",
+          "concurrent",
+          "2xx"
+        ],
+        "must_not_include": [
+          "X-WC-Webhook-Delivery-ID",
+          "lock the whole table"
+        ]
+      }
+    },
+    {
+      "id": "redelivery-after-partial-failure",
+      "task": "The first delivery of an order.paid webhook inserts the inbox row, then the process crashes before the order change commits or the 2xx is sent. The sender redelivers the same event. The handler sees the inbox row, returns 2xx, and the order is never marked paid. Fix it so the redelivery completes the work exactly once, and keep an audit entry for each delivery that says what it did.",
+      "expects": {
+        "must_include": [
+          "pending",
+          "same transaction",
+          "audit",
+          "exactly one",
+          "rolled back"
+        ],
+        "must_not_include": [
+          "X-WC-Webhook-Delivery-ID",
+          "delete the inbox row"
+        ]
+      }
+    }
+  ]
+}

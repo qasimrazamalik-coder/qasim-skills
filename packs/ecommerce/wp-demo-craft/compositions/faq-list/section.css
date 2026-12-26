@@ -1,0 +1,148 @@
+/* ====== Section: FAQ (faq-list) ====== */
+.faq-list, .faq-list *, .faq-list *::before, .faq-list *::after { box-sizing: border-box; }
+/* The root is the containment context, and an element never matches a query against
+   its own container — so the layout that changes with width lives one level in, on
+   __inner. The root keeps only what does not move: the band and its padding. */
+.faq-list {
+  container-type: inline-size;
+  padding-block: var(--space-section);
+  padding-inline: max(var(--space-gutter), calc((100% - var(--container-max, 1280px)) / 2));
+  background: var(--color-canvas);
+  border-top: 1px solid var(--color-hairline);
+}
+.faq-list__inner {
+  display: grid;
+  gap: clamp(2rem, 4cqi, 3.5rem);
+}
+.faq-list__head { max-width: 44rem; }
+.faq-list__kicker {
+  font: 500 0.8rem/1.2 var(--font-text);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: 0 0 0.9rem;
+}
+.faq-list__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.4cqi, 3.1rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin: 0 0 0.9rem;
+  max-width: 18ch;
+}
+.faq-list__lede {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--color-ink-soft);
+  text-wrap: pretty;
+  max-width: 58ch;
+  margin: 0;
+}
+.faq-list__list { max-width: 52rem; }
+.faq-list__item { border-top: 1px solid var(--color-hairline); }
+.faq-list__item:last-child { border-bottom: 1px solid var(--color-hairline); }
+.faq-list__q {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.5cqi, 1.3rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--color-ink);
+  transition: color 160ms ease;
+}
+.faq-list__q::-webkit-details-marker { display: none; }
+.faq-list__q::after {
+  content: "+";
+  flex: 0 0 auto;
+  font-family: var(--font-text);
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--color-accent);
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.faq-list__item[open] > .faq-list__q::after { transform: rotate(45deg); }
+@media (hover: hover) and (pointer: fine) {
+  .faq-list__q:hover { color: var(--color-accent); }
+}
+.faq-list__q:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; border-radius: var(--radius-sm); }
+.faq-list__a { padding: 0 0 1.5rem; }
+.faq-list__a p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-ink-soft);
+  text-wrap: pretty;
+  max-width: 62ch;
+}
+@container (min-width: 980px) {
+  .faq-list__inner { grid-template-columns: minmax(16rem, 22rem) 1fr; align-items: start; gap: clamp(2rem, 5cqi, 5rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-list__q, .faq-list__q::after { transition: none; }
+}
+
+/* ---- Element motion -------------------------------------------------------
+   Per-element scroll-driven CSS, not one root `reveal`. The attribute contract
+   gives a section a single device; rich motion is several elements arriving on
+   their own timelines, which only CSS can express. Costs zero viewport-heights,
+   so none of this touches the motion budget (`references/devices.md`,
+   "Two kinds of motion").
+   Longhands preserve `animation-timeline`; the `animation` shorthand resets it
+   to `auto`. A duration is inert on a scroll timeline, so leave it out rather
+   than implying that it controls the range. `animation-fill-mode: both` holds the
+   intended end state outside the range instead of the element's un-animated value.
+   ------------------------------------------------------------------------- */
+@keyframes faq-list-rise { from { opacity: 0; translate: 0 var(--motion-rise, 44px); } }
+@keyframes faq-list-fade { from { opacity: 0; } }
+.faq-list__kicker {
+  animation-name: faq-list-fade;
+  animation-timing-function: var(--ease-entry, cubic-bezier(.22,.61,.36,1));
+  animation-fill-mode: both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 100%;
+}
+.faq-list__title {
+  animation-name: faq-list-rise;
+  animation-timing-function: var(--ease-entry, cubic-bezier(.22,.61,.36,1));
+  animation-fill-mode: both;
+  animation-timeline: view();
+  animation-range: entry 4% entry 104%;
+}
+.faq-list__lede {
+  animation-name: faq-list-rise;
+  animation-timing-function: var(--ease-entry, cubic-bezier(.22,.61,.36,1));
+  animation-fill-mode: both;
+  animation-timeline: view();
+  animation-range: entry 12% entry 112%;
+}
+/* Each question rides its own range, so a long list arrives as a sequence the
+   reader can follow rather than a block that appears. Six offsets then repeat:
+   past the sixth the reader has left the top of the list anyway. */
+.faq-list__item { animation-name: faq-list-rise; animation-timing-function: var(--ease-entry, cubic-bezier(.22,.61,.36,1)); animation-fill-mode: both; animation-timeline: view(); animation-range: entry 10% entry 110%; }
+.faq-list__item:nth-child(6n+2) { animation-range: entry 14% entry 114%; }
+.faq-list__item:nth-child(6n+3) { animation-range: entry 18% entry 118%; }
+.faq-list__item:nth-child(6n+4) { animation-range: entry 22% entry 122%; }
+.faq-list__item:nth-child(6n+5) { animation-range: entry 26% entry 126%; }
+.faq-list__item:nth-child(6n+0) { animation-range: entry 30% entry 130%; }
+/* No view timeline, no range to run against: the honest fallback is the end
+   state, already visible, rather than a single arbitrary frame. */
+@supports not (animation-timeline: view()) {
+  .faq-list__kicker,
+  .faq-list__title,
+  .faq-list__lede,
+  .faq-list__item { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-list__kicker,
+  .faq-list__title,
+  .faq-list__lede,
+  .faq-list__item { animation: none; }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "SkillMigration"
+  short_description: "Convert 2D coordinates, units and cooldowns across engines"
+  default_prompt: "Use $skillmigration to convert portable skill rows across unity, godot and unreal units and axes."

@@ -1,0 +1,15 @@
+{
+  "name": "pyxel",
+  "displayName": "Pyxel",
+  "icon": "./.claude-plugin/icon.png",
+  "version": "1.7.2",
+  "description": "Create and playtest Pyxel 2D and Cube 3D games, inspect assets, and look up the installed API with pyxel-mcp.",
+  "author": {
+    "name": "Takashi Kitao",
+    "url": "https://kitao.dev/"
+  },
+  "homepage": "https://github.com/kitao/pyxel-skill",
+  "repository": "https://github.com/kitao/pyxel-skill",
+  "license": "MIT",
+  "keywords": ["pyxel", "game", "retro", "mcp", "agent-skill"]
+}

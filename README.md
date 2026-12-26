@@ -5,7 +5,8 @@
 <p align="center">
   <img src="https://img.shields.io/badge/license-MIT-7c5cff">
   <img src="https://img.shields.io/badge/core%20skills-169-2de2b6">
-  <img src="https://img.shields.io/badge/add--on%20packs-10-4da3ff">
+  <img src="https://img.shields.io/badge/add--on%20packs-12-4da3ff">
+  <img src="https://img.shields.io/badge/skills%20in%20packs-3000%2B-ff8a3d">
   <img src="https://img.shields.io/badge/works%20in-Claude%20%7C%20Claude%20Code%20%7C%20Codex-0b1020">
   <img src="https://img.shields.io/badge/cost-%240%20free%20%26%20open--source-2de2b6">
   <img src="https://img.shields.io/badge/PRs-welcome-7c5cff">
@@ -122,10 +123,12 @@ Opened only when the task needs them:
 
 | Pack | Skills | For |
 |---|---|---|
-| cybersecurity | 818 | Defensive security (MITRE / NIST / D3FEND) — *laptop build only* |
-| trading | 87 | Market analysis, charting, screeners — *laptop build only* |
-| gamedev | 83 | Godot, Unity, Unreal, Phaser, Bevy, Roblox |
+| ecommerce | 1438 | WordPress, WooCommerce, Shopify, Stripe, Elementor, ACF, Liquid, storefront + web platforms |
+| gamedev | 1169 | Unity, Unreal, Phaser, Bevy, three.js, Roblox + design / art / audio / Steam & itch ship workflows |
+| flutter | 210 | Flutter / Dart app development |
+| godot | 156 | Godot engine & GDScript |
 | context-engineering | 68 | Agent context & prompt engineering |
+| webdev | 40 | React, Next.js, Svelte, Vue, Astro, Tailwind, WebGL |
 | openchatcut | 32 | Timeline video editing |
 | blender-pro | 28 | Deep Blender workflows |
 | threejs | 18 | React Three Fiber, shaders, post-processing |
@@ -133,7 +136,9 @@ Opened only when the task needs them:
 | animation-styles | 11 | One scene in many looks |
 | research | 5 | Structured deep research |
 
-> The **cybersecurity** and **trading** packs are large; they ship in the full laptop bundle, not in the uploaded plugin. The **roblox** pack is left out of this public repo because its upstream has no licence.
+The **gamedev** pack includes the 82-skill multi-engine game router (Godot / Unity / Unreal / web) — describe the game you want and it loads the engine + task skills for you.
+
+> Two more packs — **cybersecurity** (818) and **trading** (87) — ship in the full laptop bundle but are kept out of this public repo for size. The **roblox** pack and any GPL/AGPL-licensed skills are also excluded here for licence hygiene; the public repo is MIT-clean, third-party skills under their own permissive licences.
 
 ## Running skills that need local programs
 

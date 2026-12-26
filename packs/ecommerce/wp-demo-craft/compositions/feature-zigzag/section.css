@@ -1,0 +1,173 @@
+/* ====== Section: Features (feature-zigzag) ====== */
+.feature-zigzag, .feature-zigzag *, .feature-zigzag *::before, .feature-zigzag *::after { box-sizing: border-box; }
+.feature-zigzag {
+  container-type: inline-size;
+  padding-block: var(--space-section);
+  padding-inline: max(var(--space-gutter), calc((100% - var(--container-max, 1280px)) / 2));
+  display: grid;
+  /* This rule IS the element that declares container-type, and an element never
+     matches a container query against the container it establishes itself, so a
+     cqi here resolves against the small-viewport fallback — it would track the
+     screen while reading as if it tracked the block. Measured in a fixed 480px
+     box: 96px at a 1920 viewport, 48px at 800. The child ramps below are cqi and
+     do track the block. So: vw, not cqi, and deliberately. */
+  gap: clamp(3rem, 6vw, 6rem);
+  background: var(--color-canvas);
+}
+.feature-zigzag__head { max-width: 44rem; }
+.feature-zigzag__kicker {
+  font: 500 0.8rem/1.2 var(--font-text);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: 0 0 0.9rem;
+}
+.feature-zigzag__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.4cqi, 3.1rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin: 0;
+  max-width: 18ch;
+}
+.feature-zigzag__item {
+  display: grid;
+  gap: clamp(1.5rem, 3cqi, 3.5rem);
+  align-items: center;
+}
+.feature-zigzag__media {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.feature-zigzag__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.feature-zigzag__heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.1cqi, 2rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  margin: 0 0 0.9rem;
+  max-width: 20ch;
+}
+.feature-zigzag__body {
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  color: var(--color-ink-soft);
+  text-wrap: pretty;
+  max-width: 58ch;
+  margin: 0 0 1.35rem;
+}
+.feature-zigzag__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-hairline);
+  transition: border-color 160ms ease, color 160ms ease;
+}
+.feature-zigzag__link::after { content: "\2192"; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+@media (hover: hover) and (pointer: fine) {
+  .feature-zigzag__link:hover { border-color: var(--color-accent); }
+  .feature-zigzag__link:hover::after { transform: translateX(4px); }
+}
+.feature-zigzag__link:active { transform: scale(0.98); }
+.feature-zigzag__link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; border-radius: var(--radius-sm); }
+@container (min-width: 880px) {
+  .feature-zigzag__item { grid-template-columns: 1fr 1fr; }
+  /* The flip is `direction` on the grid, so the source order stays image-then-copy
+     and a screen reader reads both rows the same way round. */
+  .feature-zigzag__item--flip { direction: rtl; }
+  .feature-zigzag__item--flip > * { direction: ltr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feature-zigzag__link, .feature-zigzag__link::after { transition: none; }
+}
+
+/* ---- Element motion -------------------------------------------------------
+   Per-element scroll-driven CSS, not one root `reveal`. The attribute contract
+   gives a section a single device; rich motion is several elements arriving on
+   their own timelines, which only CSS can express. Costs zero viewport-heights,
+   so none of this touches the motion budget (`references/devices.md`,
+   "Two kinds of motion").
+   Longhands preserve `animation-timeline`; the `animation` shorthand resets it
+   to `auto`. A duration is inert on a scroll timeline, so leave it out rather
+   than implying that it controls the range. `animation-fill-mode: both` holds the
+   intended end state outside the range instead of the element's un-animated value.
+   ------------------------------------------------------------------------- */
+@keyframes feature-zigzag-rise { from { opacity: 0; translate: 0 var(--motion-rise, 44px); } }
+@keyframes feature-zigzag-fade { from { opacity: 0; } }
+.feature-zigzag__kicker {
+  animation-name: feature-zigzag-fade;
+  animation-timing-function: var(--ease-entry, cubic-bezier(.22,.61,.36,1));
+  animation-fill-mode: both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 100%;
+}
+.feature-zigzag__heading {
+  animation-name: feature-zigzag-rise;
+  animation-timing-function: var(--ease-entry, cubic-bezier(.22,.61,.36,1));
+  animation-fill-mode: both;
+  animation-timeline: view();
+  animation-range: entry 5% entry 105%;
+}
+.feature-zigzag__title {
+  animation-name: feature-zigzag-rise;
+  animation-timing-function: var(--ease-entry, cubic-bezier(.22,.61,.36,1));
+  animation-fill-mode: both;
+  animation-timeline: view();
+  animation-range: entry 10% entry 110%;
+}
+.feature-zigzag__body {
+  animation-name: feature-zigzag-rise;
+  animation-timing-function: var(--ease-entry, cubic-bezier(.22,.61,.36,1));
+  animation-fill-mode: both;
+  animation-timeline: view();
+  animation-range: entry 18% entry 118%;
+}
+.feature-zigzag__link {
+  animation-name: feature-zigzag-rise;
+  animation-timing-function: var(--ease-entry, cubic-bezier(.22,.61,.36,1));
+  animation-fill-mode: both;
+  animation-timeline: view();
+  animation-range: entry 26% entry 126%;
+}
+/* The media plate settles a beat after its copy, and scales rather than
+   translating so the two motions read as one object arriving, not two. */
+@keyframes feature-zigzag-plate { from { opacity: 0; scale: 1.06; } }
+.feature-zigzag__media {
+  animation-name: feature-zigzag-plate;
+  animation-timing-function: var(--ease-entry, cubic-bezier(.22,.61,.36,1));
+  animation-fill-mode: both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 100%;
+}
+/* No view timeline, no range to run against: the honest fallback is the end
+   state, already visible, rather than a single arbitrary frame. */
+@supports not (animation-timeline: view()) {
+  .feature-zigzag__kicker,
+  .feature-zigzag__heading,
+  .feature-zigzag__title,
+  .feature-zigzag__body,
+  .feature-zigzag__link,
+  .feature-zigzag__media { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feature-zigzag__kicker,
+  .feature-zigzag__heading,
+  .feature-zigzag__title,
+  .feature-zigzag__body,
+  .feature-zigzag__link,
+  .feature-zigzag__media { animation: none; }
+}

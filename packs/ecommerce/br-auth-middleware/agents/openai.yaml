@@ -1,0 +1,4 @@
+interface:
+  display_name: "Better Route Auth Middleware"
+  short_description: "Configure auth and scoped WordPress user identity."
+  default_prompt: "Use $br-auth-middleware to configure authentication and verify native user restoration and response-filter boundaries."

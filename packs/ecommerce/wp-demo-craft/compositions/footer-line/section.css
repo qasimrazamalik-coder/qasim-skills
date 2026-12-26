@@ -1,0 +1,66 @@
+/* ====== Section: Footer (footer-line) ====== */
+.footer-line, .footer-line *, .footer-line *::before, .footer-line *::after { box-sizing: border-box; }
+/* The root is the containment context, and an element never matches a query against
+   its own container — so the row that only forms when there is width for it lives one
+   level in, on __inner. */
+.footer-line {
+  container-type: inline-size;
+  padding-block: calc(var(--space-section) * 0.5);
+  padding-inline: max(var(--space-gutter), calc((100% - var(--container-max, 1280px)) / 2));
+  background: var(--color-canvas);
+  border-top: 1px solid var(--color-hairline);
+}
+.footer-line__inner {
+  display: grid;
+  gap: 1.25rem;
+}
+.footer-line__wordmark {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  margin: 0;
+}
+.footer-line__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+}
+.footer-line__link {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .footer-line__link:hover { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+}
+.footer-line__link:active { color: var(--color-accent); }
+.footer-line__link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; border-radius: var(--radius-sm); }
+.footer-line__legal {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+  text-wrap: pretty;
+  max-width: 60ch;
+  margin: 0;
+}
+@container (min-width: 720px) {
+  .footer-line__inner {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--space-gutter);
+  }
+  .footer-line__links { justify-content: center; }
+  .footer-line__legal { text-align: right; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-line__link { transition: none; }
+}

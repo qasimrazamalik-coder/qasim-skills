@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Shopify"
+  short_description: "Build Shopify themes and authorized store content"
+  default_prompt: "Use $build-shopify to implement my Shopify theme changes and verify the result."

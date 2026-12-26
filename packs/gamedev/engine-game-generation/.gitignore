@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.godot/
+*.import
+Library/
+Temp/
+Obj/
+Logs/
+Binaries/
+Intermediate/
+DerivedDataCache/
+.vs/
+*.sln
+.idea/

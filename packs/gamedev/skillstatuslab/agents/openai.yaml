@@ -1,0 +1,4 @@
+interface:
+  display_name: "SkillStatus Lab"
+  short_description: "Simulate status stacks, immunities and reflected damage"
+  default_prompt: "Use $skillstatuslab to simulate timed buffs, immunity, stacking, dispels and reflected damage."

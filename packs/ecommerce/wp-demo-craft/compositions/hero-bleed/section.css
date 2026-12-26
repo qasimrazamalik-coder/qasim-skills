@@ -1,0 +1,112 @@
+/* ====== Section: Hero (hero-bleed) ====== */
+.hero-bleed, .hero-bleed *, .hero-bleed *::before, .hero-bleed *::after { box-sizing: border-box; }
+.hero-bleed {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  /* Bottom-anchored copy is this composition's identity, and it only works when the
+     frame is tall enough to have a bottom worth anchoring to. On a short frame the
+     kicker, up to three lines of title, a ~25-word lede and the CTA are pressed
+     against the floor, and the CTA is the last thing above the edge by construction
+     -- measured at 390x844 as a button with its top few pixels visible and no label,
+     which fails the rubric's own "First paint complete" line with no author error.
+     Centre is the safe default; `end` is restored once there is room for it. */
+  align-content: center;
+  /* Match the layout viewport used by the min-height media query below. */
+  min-height: 100vh;
+  padding-block: var(--space-section) calc(var(--space-section) * 0.9);
+  padding-inline: max(var(--space-gutter), calc((100% - var(--container-max, 1280px)) / 2));
+  background: var(--color-surface);
+}
+/* The bed is over-tall by more than the parallax travel, so the photograph never
+   pulls its own edge into frame. Travel is `rate * 100`px total (devices.md), so
+   rate 0.6 is 60px end to end, plus or minus 30px from centre; 40px of bleed each
+   side covers that with room for rounding. */
+.hero-bleed__bed {
+  position: absolute;
+  inset: -40px 0;
+  width: 100%;
+  height: calc(100% + 80px);
+  object-fit: cover;
+  z-index: -2;
+}
+/* A band, not a full wash: the photograph stays a photograph at the top of the
+   frame and only the copy end is darkened enough to carry text. */
+.hero-bleed__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, var(--color-canvas) 0%, color-mix(in srgb, var(--color-canvas) 82%, transparent) 42%, transparent 76%),
+    linear-gradient(to right, color-mix(in srgb, var(--color-canvas) 72%, transparent) 0%, color-mix(in srgb, var(--color-canvas) 40%, transparent) 30%, transparent 62%);
+}
+.hero-bleed__copy { max-width: 46rem; }
+.hero-bleed__kicker {
+  font: 500 0.8rem/1.2 var(--font-text);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: 0 0 1rem;
+}
+.hero-bleed__title {
+  font-family: var(--font-display);
+  /* Sized against the viewport on purpose: a full-bleed hero is not a scenario a narrow column serves. */
+  font-size: clamp(2.4rem, 6.4vw, 5.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  color: var(--color-ink);
+  margin: 0 0 1.1rem;
+  max-width: 15ch;
+}
+.hero-bleed__lede {
+  font-size: clamp(1.05rem, 1.3cqi, 1.25rem);
+  line-height: 1.55;
+  color: var(--color-ink-soft);
+  max-width: 50ch;
+  text-wrap: pretty;
+  margin: 0 0 2rem;
+}
+.hero-bleed__actions { margin: 0; }
+.hero-bleed__cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.95rem 1.6rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 140ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero-bleed__cta:hover { background: color-mix(in srgb, var(--color-accent) 86%, var(--color-ink)); }
+}
+.hero-bleed__cta:active { transform: scale(0.97); }
+.hero-bleed__cta:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-bleed__cta { transition: none; }
+}
+
+/* The bottom anchor, restored where there is room for it.
+   The threshold is 900px and it comes from two measured points, not from a formula:
+   at 1440x900 the bottom-anchored copy clears the fold with the CTA label visible,
+   and at 390x844 the CTA rendered with its top few pixels showing and no label. 900
+   is the lower of the two heights that worked, so it is a floor established by
+   measurement rather than a proof.
+   It was 700px in the first version of this fix, which was wrong in the way that
+   matters: 844 >= 700, so the failing viewport got the bottom anchor restored and
+   the fix did nothing for the case it was written for.
+   Height, not width: the failure is that the copy block plus its bottom padding
+   exceeds the frame, and a short wide window fails identically while a width query
+   would pass it.
+   Ceiling: a threshold cannot see content. A title that wraps to three lines at
+   1000px tall will still crowd the fold, because CSS cannot ask whether the block
+   fits -- only how big the window is. The slot contract caps the title at three
+   lines at 390 for this reason, and that cap is what keeps the two numbers honest. */
+@media (min-height: 900px) {
+  .hero-bleed { align-content: end; }
+}

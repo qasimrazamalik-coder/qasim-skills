@@ -1,0 +1,7 @@
+# Side column and trailing rail
+
+- Apple moves toolbars, tab bars and navigation controls into a vertical side column on the outer display and on inner landscape, beside the status bar and camera. Only inner portrait keeps horizontal bars. Don't override the default bar placement. In Split View, account for controls on either outer edge.
+- Flutter doesn't relocate a `NavigationBar` or custom bottom bar the way iOS moves system bars. On outer portrait and inner landscape, swap it for Material's `NavigationRail` (`package:flutter/material.dart`), styled with `NavigationRailThemeData`. Build a custom rail only when `NavigationRail` can't reach the approved design.
+- Put the rail on the trailing hardware edge, inside the side column and clear of the status and camera column: the last child of the `Row`. Keep it on the same hardware side in RTL, so flip the child order there. Put Back/Close, then the primary action, in `leading`, above the tab destinations. Apple's Mail and Notes figures show the side column, not a bottom bar.
+- Place pane-specific controls above the pane they affect, as Mail keeps list controls above the leading pane.
+- Reference pattern: Google's animated responsive layout codelab and flutter/demos `adaptive_scaffold.dart` both swap `NavigationBar`/`BottomNavigationBar` for `NavigationRail`, driven by one destination list and selected index (see [sources](sources.md)). On the Duo, only the placement differs: the rail goes on the trailing edge, inside the side column.

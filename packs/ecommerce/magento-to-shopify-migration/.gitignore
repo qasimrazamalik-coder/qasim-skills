@@ -1,0 +1,12 @@
+# Your data never goes in this repo: dumps, exports and maps carry customer and catalog data.
+*.sql
+*.sql.gz
+*.zip
+*.csv
+*.tsv
+*.json
+!examples/*.json
+!tests/fixtures/*.sql
+.env
+*.env
+__pycache__/

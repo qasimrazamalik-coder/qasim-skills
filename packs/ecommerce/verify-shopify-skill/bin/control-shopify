@@ -1,0 +1,7 @@
+#!/usr/bin/env node
+// Resolve the installed file, including PATH symlinks, without assuming an agent's home.
+const fs = require('node:fs');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+const launcher = fs.realpathSync(__filename);
+import(pathToFileURL(path.resolve(path.dirname(launcher), '..', 'control-shopify.mjs')).href);

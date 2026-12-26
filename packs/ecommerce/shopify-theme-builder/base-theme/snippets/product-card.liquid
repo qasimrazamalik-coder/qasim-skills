@@ -1,0 +1,174 @@
+{% doc %}
+  Renders a product card: image, title, price, unit price and an optional quick add. Without a product it
+  renders an example card with one of Shopify's product placeholders. Every card shows a sold out badge, or on
+  sale the saving (the price-saving snippet) in a badge over the image's corner and the price it replaces crossed
+  out, and "From" before the lowest price when the variants' prices vary. Its anatomy only changes the look:
+  minimal (image, title, price), detailed (adds the vendor, color swatches and a rating from the reviews
+  metafield) or editorial (a large title with the price under it and no button); the card_anatomy theme setting
+  picks it, unless a section passes its own. The card_text_style theme setting styles the title and price of a
+  minimal or detailed card (quiet, caps or bold); an editorial card keeps its large title. The .product-card
+  classes in assets/critical.css style it from the --card-* and --media-* variables in
+  snippets/css-variables.liquid; when the card hover setting shows the second image, the card stacks the
+  product's second media over the first. Given the collection it lists the product in, the card links to the
+  product within it, so the product page's breadcrumbs lead back to that collection.
+
+  @param {product} [product] - The product; leave it out for an example card
+  @param {collection} [collection] - The collection the card lists the product in, which its links keep
+  @param {number} [placeholder] - Which product placeholder (1 to 6) an example card or a product without an image shows, 1 by default
+  @param {boolean} [show_quick_add] - Show an add to cart button, or a link that opens quick add for a product with variants
+  @param {string} [anatomy] - minimal, detailed or editorial; theme or blank for the card_anatomy theme setting
+  @param {string} [loading] - eager for a card in the first viewport, like the first row of a collection page; lazy by default
+
+  @example
+  {% render 'product-card', product: product, show_quick_add: section.settings.show_quick_add, anatomy: section.settings.card_anatomy, collection: collection %}
+  {% render 'product-card', placeholder: 3 %}
+{% enddoc %}
+{% liquid
+  assign placeholder = placeholder | default: 1
+  assign loading = loading | default: 'lazy'
+  assign product_url = product.url
+  if collection
+    assign product_url = product.url | within: collection
+  endif
+  if anatomy == blank or anatomy == 'theme'
+    assign anatomy = settings.card_anatomy | default: 'minimal'
+  endif
+%}
+<div class="product-card product-card--{{ anatomy }} product-card--{{ settings.card_style }}{% unless anatomy == 'editorial' %} product-card--text-{{ settings.card_text_style }}{% endunless %}">
+  {% if product %}
+    <a class="product-card__image" href="{{ product_url }}" tabindex="-1" aria-hidden="true">
+      {% if product.featured_image %}
+        {{
+          product.featured_image
+          | image_url: width: 1200
+          | image_tag: widths: '300, 450, 600, 900, 1200', sizes: '(min-width: 750px) 25vw, 50vw', loading: loading
+        }}
+        {% if settings.card_hover == 'second_image' and product.media.size > 1 %}
+          {{
+            product.media[1].preview_image
+            | image_url: width: 1200
+            | image_tag: widths: '300, 450, 600, 900, 1200', sizes: '(min-width: 750px) 25vw, 50vw', loading: loading, class: 'product-card__image-secondary', alt: ''
+          }}
+        {% endif %}
+      {% else %}
+        {{ 'product-' | append: placeholder | placeholder_svg_tag: 'placeholder product-card__placeholder' }}
+      {% endif %}
+    </a>
+    {% if product.available == false %}
+      <p class="product-card__badge text-label">{{ 'product.sold_out' | t }}</p>
+    {% elsif product.compare_at_price > product.price %}
+      <p class="product-card__badge product-card__badge--sale text-label">
+        {%- render 'price-saving', price: product.price, compare_at_price: product.compare_at_price -%}
+      </p>
+    {% endif %}
+    {% if anatomy == 'detailed' and product.vendor != blank %}
+      <p class="product-card__vendor text-small">{{ product.vendor | escape }}</p>
+    {% endif %}
+    <a class="product-card__title{% if anatomy == 'editorial' %} text-h4{% endif %}" href="{{ product_url }}">
+      {{- product.title | escape -}}
+    </a>
+    {% liquid
+      assign price = product.price | money
+      if product.price_varies
+        assign price = 'product_card.from_price' | t: price: price
+      endif
+    %}
+    {% if product.compare_at_price > product.price %}
+      <p class="price">
+        <span class="visually-hidden">{{ 'product.sale_price' | t }}</span>
+        <span class="price__sale">{{ price }}</span>
+        <span class="visually-hidden">{{ 'product.regular_price' | t }}</span>
+        <s class="product-card__compare-at">{{ product.compare_at_price | money }}</s>
+      </p>
+    {% else %}
+      <p class="price">{{ price }}</p>
+    {% endif %}
+    {% if anatomy == 'detailed' %}
+      {% assign review_rating = product.metafields.reviews.rating.value %}
+      {% if review_rating != blank %}
+        {% assign review_count = product.metafields.reviews.rating_count.value %}
+        <p class="product-card__rating text-small">
+          <span aria-hidden="true">
+            ★ {{ review_rating.rating | round: 1 -}}
+            {%- if review_count %} ({{ review_count }}){% endif %}
+          </span>
+          <span class="visually-hidden">
+            {{- 'product_card.rating' | t: rating: review_rating.rating, max: review_rating.scale_max -}}
+            {%- if review_count %}, {{ 'product_card.review_count' | t: count: review_count }}{% endif -%}
+          </span>
+        </p>
+      {% endif %}
+      {% for option in product.options_with_values %}
+        {% if option.values.first.swatch %}
+          <ul class="product-card__swatches" role="list" aria-label="{{ option.name | escape }}">
+            {% for value in option.values limit: 5 %}
+              <li
+                class="product-card__swatch"
+                {% if value.swatch.image == blank and value.swatch.color %}
+                  style="background-color: rgb({{ value.swatch.color.rgb }});"
+                {% endif %}
+              >
+                {% if value.swatch.image %}
+                  {{
+                    value.swatch.image
+                    | image_url: width: 48, height: 48, crop: 'center'
+                    | image_tag: alt: '', width: 24, height: 24, sizes: '1.5rem', loading: 'lazy'
+                  }}
+                {% endif %}
+                <span class="visually-hidden">{{ value | escape }}</span>
+              </li>
+            {% endfor %}
+            {% if option.values.size > 5 %}
+              <li class="text-small">+{{ option.values.size | minus: 5 }}</li>
+            {% endif %}
+          </ul>
+          {% break %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+    {% assign unit_variant = product.selected_or_first_available_variant %}
+    {% if unit_variant.unit_price_measurement %}
+      <p class="product-card__unit-price text-small">
+        <span class="visually-hidden">{{ 'product.unit_price' | t }}</span>
+        {{ unit_variant.unit_price | unit_price_with_measurement: unit_variant.unit_price_measurement }}
+      </p>
+    {% endif %}
+    {% if show_quick_add and anatomy != 'editorial' %}
+      {% if product.has_only_default_variant and product.requires_selling_plan == false %}
+        <form class="product-card__quick-add" action="{{ routes.cart_add_url }}" method="post" data-quick-add-form>
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          {% if product.available %}
+            <button
+              type="submit"
+              class="button product-card__quick-add-button"
+              aria-label="{{ 'quick_add.add_label' | t: product: product.title }}"
+            >
+              {{- 'quick_add.add' | t -}}
+            </button>
+          {% else %}
+            <button type="button" class="button product-card__quick-add-button" disabled>{{ 'product.sold_out' | t }}</button>
+          {% endif %}
+        </form>
+      {% else %}
+        <a
+          class="button product-card__quick-add-button"
+          href="{{ product_url }}"
+          aria-haspopup="dialog"
+          aria-label="{{ 'quick_add.choose_options_label' | t: product: product.title }}"
+          data-quick-add
+        >
+          {{- 'quick_add.choose_options' | t -}}
+        </a>
+      {% endif %}
+    {% endif %}
+  {% else %}
+    <div class="product-card__image">
+      {{ 'product-' | append: placeholder | placeholder_svg_tag: 'placeholder product-card__placeholder' }}
+    </div>
+    {% if anatomy == 'detailed' %}
+      <p class="product-card__vendor text-small">{{ shop.name | escape }}</p>
+    {% endif %}
+    <p class="product-card__title{% if anatomy == 'editorial' %} text-h4{% endif %}">{{ 'product_card.product_title' | t }}</p>
+    <p class="price">{{ 1999 | money }}</p>
+  {% endif %}
+</div>

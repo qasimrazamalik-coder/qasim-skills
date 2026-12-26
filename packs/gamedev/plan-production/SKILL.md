@@ -1,0 +1,37 @@
+---
+name: plan-production
+description: Use when the user needs to translate game design into milestones, priority order, delivery phases, and scope boundaries. 当用户需要把游戏设计转成里程碑、优先级、交付阶段和范围边界时使用。
+---
+
+# Plan Production
+
+## 目标
+
+把当前设计状态转成可执行的生产顺序。
+
+## 何时使用
+
+- 已有设计，但执行顺序不明确
+- 需要里程碑计划
+- 需要做版本裁剪或分阶段上线
+
+## 工作流
+
+1. 定义目标版本
+2. 区分必须做和以后再做
+3. 按依赖排序里程碑
+4. 把技术细节交给 `tech-director`
+
+## 输出要求
+
+- 目标版本
+- Scope In
+- Scope Out
+- 里程碑
+- 风险点
+- 下一步交接对象
+
+## 参考资料
+
+- `../shared/references/production-plan-template.md`
+- `../shared/references/scope-control-guidelines.md`

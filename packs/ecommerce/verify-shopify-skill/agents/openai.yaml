@@ -1,0 +1,4 @@
+interface:
+  display_name: "Verify Shopify"
+  short_description: "Verify Shopify themes with browser evidence"
+  default_prompt: "Use $verify-shopify to verify my Shopify theme changes and inspect the screenshots."

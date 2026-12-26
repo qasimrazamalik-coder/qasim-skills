@@ -1,0 +1,25 @@
+{
+  "name": "pyxel-skill",
+  "owner": {
+    "name": "Takashi Kitao",
+    "url": "https://kitao.dev/"
+  },
+  "metadata": {
+    "description": "Pyxel game development for AI agents: the pyxel skill with the pyxel-mcp server."
+  },
+  "plugins": [
+    {
+      "name": "pyxel",
+      "source": "./",
+      "description": "Create and playtest Pyxel 2D and Cube 3D games, inspect assets, and look up the installed API with pyxel-mcp.",
+      "license": "MIT",
+      "keywords": [
+        "pyxel",
+        "game",
+        "retro",
+        "mcp",
+        "agent-skill"
+      ]
+    }
+  ]
+}

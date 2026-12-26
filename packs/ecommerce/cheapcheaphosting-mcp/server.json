@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.codecasastudios/cheapcheaphosting",
+  "title": "CheapCheapHosting",
+  "description": "Direct PayPal domain buying + hosting for HTML, PHP, WordPress, Node.js, Postgres & MySQL.",
+  "websiteUrl": "https://cheapcheaphosting.com",
+  "repository": {
+    "url": "https://github.com/codecasastudios/cheapcheaphosting-mcp",
+    "source": "github"
+  },
+  "version": "1.4.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://cheapcheaphosting.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional for signup_free_site, search_domains, buy_domain & check_domain_order; Bearer cch_YOUR_API_KEY for site management and deploys",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

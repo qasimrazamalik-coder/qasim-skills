@@ -1,0 +1,9 @@
+{
+  "name": "buhoai-unity-cli",
+  "version": "0.1.0",
+  "description": "buho-unity: CLI para que los agentes de IA trabajen con el editor de Unity abierto (puente en el editor + CLI en Node)",
+  "type": "module",
+  "bin": { "buho-unity": "bin/buho-unity.mjs" },
+  "scripts": { "instalar": "node scripts/instalar.mjs" },
+  "license": "MIT"
+}

@@ -1,0 +1,111 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# cljd-tap - Tap at coordinates on iOS Simulator via AXe
+# Usage: cljd-tap X Y
+#        cljd-tap --label "Button text"
+
+if [[ "${1:-}" == "--help" || "${1:-}" == "-h" ]]; then
+  echo "Usage: cljd-tap X Y"
+  echo "       cljd-tap --label \"Button text\""
+  echo ""
+  echo "Tap at coordinates or by accessibility label."
+  echo "Requires: axe (brew tap cameroncooke/axe && brew install axe)"
+  exit 0
+fi
+
+if [[ $# -lt 1 ]]; then
+  echo "Usage: cljd-tap X Y" >&2
+  exit 1
+fi
+
+if ! command -v axe &>/dev/null; then
+  echo "ERROR: axe is not installed." >&2
+  echo "Install: brew tap cameroncooke/axe && brew install axe" >&2
+  exit 1
+fi
+
+UDID=${CLJD_UDID:-$(xcrun simctl list devices booted --json | python3 -c "
+import json, sys
+data = json.load(sys.stdin)
+for runtime, devices in data.get('devices', {}).items():
+    for d in devices:
+        if d.get('state') == 'Booted':
+            print(d['udid'])
+            sys.exit(0)
+sys.exit(1)
+" 2>/dev/null)} || {
+  echo "ERROR: No booted iOS Simulator found." >&2
+  exit 1
+}
+
+_find_and_tap_by_label() {
+  local search="$1" udid="$2"
+  # Search accessibility tree for partial label match, return center coordinates
+  local result
+  result=$(axe describe-ui --udid "$udid" 2>/dev/null | python3 -c "
+import json, sys
+
+search = sys.argv[1]
+
+def walk(node):
+    label = node.get('AXLabel') or ''
+    frame = node.get('frame', {})
+    if search in label and frame.get('width', 0) > 0:
+        x = frame.get('x', 0) + frame.get('width', 0) / 2
+        y = frame.get('y', 0) + frame.get('height', 0) / 2
+        return (x, y, label)
+    for child in node.get('children', []):
+        r = walk(child)
+        if r:
+            return r
+    return None
+
+data = json.load(sys.stdin)
+nodes = data if isinstance(data, list) else [data]
+for node in nodes:
+    r = walk(node)
+    if r:
+        print(f'{int(r[0])} {int(r[1])}')
+        print(r[2], file=sys.stderr)
+        sys.exit(0)
+sys.exit(1)
+" "$search" 2>/tmp/_cljd_tap_label.txt) || return 1
+  local cx cy
+  cx=$(echo "$result" | cut -d' ' -f1)
+  cy=$(echo "$result" | cut -d' ' -f2)
+  axe tap -x "$cx" -y "$cy" --tap-style physical --udid "$udid" 2>&1 || return 1
+  local matched_label
+  matched_label=$(cat /tmp/_cljd_tap_label.txt 2>/dev/null)
+  echo "Tapped label: $search (matched: \"$matched_label\" at $cx,$cy)"
+}
+
+if [[ "$1" == "--label" ]]; then
+  # Try exact match first, fallback to partial match via UI tree
+  AXE_OUTPUT=$(axe tap --label "$2" --tap-style physical --udid "$UDID" 2>&1) && {
+    echo "Tapped label: $2"
+  } || {
+    _find_and_tap_by_label "$2" "$UDID" || {
+      echo "ERROR: Failed to tap label \"$2\"" >&2
+      echo "  AXe output: $AXE_OUTPUT" >&2
+      echo "  Hint: Use cljd-ui-tree --compact to find available labels, or use cljd-tap X Y with coordinates" >&2
+      echo "  Content inside a WebView (platform view) never appears in describe-ui; tap it by coordinates" >&2
+      exit 1
+    }
+  }
+elif [[ "$1" == "--id" ]]; then
+  AXE_OUTPUT=$(axe tap --id "$2" --tap-style physical --udid "$UDID" 2>&1) || {
+    echo "ERROR: Failed to tap id \"$2\"" >&2
+    echo "  AXe output: $AXE_OUTPUT" >&2
+    echo "  Hint: Use cljd-ui-tree --interactive to find available ids, or use cljd-tap X Y with coordinates" >&2
+    exit 1
+  }
+  echo "Tapped id: $2"
+else
+  AXE_OUTPUT=$(axe tap -x "$1" -y "$2" --tap-style physical --udid "$UDID" 2>&1) || {
+    echo "ERROR: Failed to tap at ($1, $2)" >&2
+    [[ -n "$AXE_OUTPUT" ]] && echo "  AXe output: $AXE_OUTPUT" >&2
+    exit 1
+  }
+  echo "Tapped at ($1, $2)"
+fi
