@@ -24,6 +24,9 @@ Works in **any agent that reads SKILL.md**: Claude, Claude Code, Codex / GPT, Cu
 
 Read the pack's `INDEX.md` first, then open ONLY the one skill you need. In the shared repo the packs are in the `packs/` folder beside this one; on the author's laptop they are under `packs/` of the cloned repo (or `E:/ClaudeStudio/ai-skills-bundle/packs/`).
 
+- **print-design** → `packs/print-design/INDEX.md` — brochures, pamphlets, flyers, posters, menus, business cards, print-ready PDFs
+- **web-design-plus** → `packs/web-design-plus/INDEX.md` — distinctive website styles, layouts, scroll and WebGL effects, site review and speed
+- **video-editing** → `packs/video-editing/INDEX.md` — cutting, captions, colour, pacing, shorts, reels, podcasts, YouTube
 - **ecommerce** → `packs/ecommerce/INDEX.md` — WordPress, WooCommerce, Shopify, Stripe, Elementor, ACF, Liquid, storefront, web platforms
 - **gamedev** → `packs/gamedev/INDEX.md` — Unity, Unreal, Phaser, Bevy, three.js, Roblox + design/art/audio/ship; includes the multi-engine game router
 - **godot** → `packs/godot/INDEX.md` — Godot engine & GDScript

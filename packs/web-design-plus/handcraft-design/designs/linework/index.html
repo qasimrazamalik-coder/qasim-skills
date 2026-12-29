@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hairline: fine-line tattoos, sized on a real arm</title>
+<meta name="description" content="A fine-line tattoo studio. Drag a ring along a real forearm, set its size in centimetres and see the time and the price. A design from the skill; the studio is invented.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&amp;family=Inter+Tight:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="../../kit/base.css">
+<style>
+:root {
+  --paper: #f1efeb; --surface: #fff; --ink: #121212; --muted: #555250; --accent: #1f6b5c; --on-accent: #fff; --focus: #121212;
+  --font-display: "Italiana", Georgia, serif; --font-body: "Inter Tight", system-ui, sans-serif; --display-weight: 400; --display-tracking: -.01em; --display-leading: .95; --text-body: 1.0625rem; --edge: clamp(18px, 4vw, 64px);
+}
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 6px 26px; border: 1.5px solid var(--ink); background: var(--ink); color: #fff; font-weight: 500; text-decoration: none; } .btn:hover { background: #333; } .btn:active { translate: 0 2px; } .btn:disabled { background: transparent; color: var(--muted); border-color: #b9b5b0; cursor: default; }
+header nav { display: flex; gap: 28px; align-items: center; min-height: 68px; padding: 0 var(--edge); } header nav a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: none; } header nav a:first-child { margin-right: auto; font: 1.625rem/1 var(--font-display); } header nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
+/* the reach: one forearm across the screen, the words in the pale blur below it, and a ring on its skin */
+.reach { position: relative; aspect-ratio: 1200 / 450; width: 100%; overflow: clip; background: #c9c7c4; }
+.frame { position: absolute; left: 0; top: 0; height: 100%; aspect-ratio: 1200 / 450; } /* the photo keeps its own shape; on a phone its right part runs off */
+.frame > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.arm { position: absolute; inset: 0; } /* holds the ring and the measure in the photo's own percentages */
+.hero { position: relative; } .hero h1 { position: absolute; right: 4%; bottom: 2%; z-index: 1; pointer-events: none; font-size: 7.4vw; line-height: .9; white-space: nowrap; color: var(--ink); }
+.measure { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.measure line { stroke: #fff; stroke-width: 1.2; vector-effect: non-scaling-stroke; } .measure text { fill: #fff; font: 500 15px var(--font-body); }
+.ring { position: absolute; z-index: 2; left: var(--x); top: var(--y); width: var(--d); aspect-ratio: 1; translate: -50% -50%; touch-action: none; cursor: grab; }
+.ring:active { cursor: grabbing; } .ring svg { width: 100%; height: 100%; overflow: visible; }
+.ring .edge { fill: none; stroke: #fff; stroke-width: 1.4; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; } .ring .ink { fill: none; stroke: #1a1715; stroke-linecap: round; stroke-linejoin: round; mix-blend-mode: multiply; opacity: .86; vector-effect: non-scaling-stroke; stroke-width: var(--w, 1.2); }
+.ring.dot .ink { stroke-dasharray: .1 4; stroke-width: 2.6; }
+.ring:focus-visible { outline: none; } .ring:focus-visible .edge { stroke: var(--ink); stroke-width: 2.4; stroke-dasharray: none; }
+.ring .tag { position: absolute; left: 50%; bottom: calc(100% + 10px); translate: -50% 0; padding: 3px 8px; background: var(--ink); color: #fff; font-size: .875rem; font-weight: 700; white-space: nowrap; pointer-events: none; }
+/* the tool: one row of hairline columns under the arm */
+.tool { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.3fr) auto; border-bottom: 1px solid var(--ink); }
+.tool > * { padding: 22px clamp(16px, 2vw, 32px) 24px; border-left: 1px solid var(--ink); } .tool > :first-child { border-left: 0; padding-left: var(--edge); } .tool > :last-child { padding-right: var(--edge); align-self: center; }
+.tool .lbl { display: block; margin-bottom: 10px; font-size: .875rem; font-weight: 700; }
+.tool .across output { display: block; font: 500 clamp(2.5rem, 1rem + 2.6vw, 3.75rem)/1 var(--font-body); letter-spacing: -.04em; } .tool input[type=range] { width: 100%; height: 44px; accent-color: var(--ink); }
+.styles { display: grid; gap: 6px; border: 0; margin: 0; } .styles legend { float: left; width: 100%; margin-bottom: 10px; font-size: .875rem; font-weight: 700; } .styles label { position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; } .styles label::before { content: ""; width: 34px; height: 0; border-top: 1.2px solid var(--ink); } .styles label.bd::before { border-top-width: 3px; } .styles label.dt::before { border-top: 3px dotted var(--ink); } .styles input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; } .styles label:has(:checked) { font-weight: 700; text-decoration: underline; text-underline-offset: .3em; } .styles label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.quote b { display: block; font: 500 clamp(1.5rem, 1rem + 1vw, 2.125rem)/1.1 var(--font-body); letter-spacing: -.02em; margin-bottom: 8px; } .quote span { line-height: 1.45; color: var(--muted); display: block; max-width: 40ch; }
+.hint { margin-top: 10px; font-size: .875rem; color: var(--muted); }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 64px; padding: clamp(48px, 6vw, 96px) var(--edge) 0; } .intro p { font-size: clamp(1.25rem, 1rem + .8vw, 1.75rem); line-height: 1.35; max-width: 30ch; } .intro p + p { font-size: 1.0625rem; color: var(--muted); max-width: 46ch; line-height: 1.55; align-self: end; }
+/* drawn first: the artist across the width, his wall carries the title */
+.drawn { margin-top: clamp(64px, 8vw, 130px); background: #1c1b1a; color: #efebe6; }
+.drawn .pic { position: relative; } .drawn img { width: 100%; height: clamp(420px, 52vw, 820px); object-fit: cover; object-position: 30% 40%; }
+.drawn h2 { position: absolute; right: var(--edge); top: clamp(32px, 5vw, 80px); width: min(36%, 11ch); font-size: clamp(2.75rem, 1rem + 5vw, 7.5rem); line-height: .92; }
+.drawn ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 1px solid #efebe633; }
+.drawn li { padding: 26px clamp(16px, 2vw, 32px) clamp(48px, 6vw, 88px); border-left: 1px solid #efebe633; line-height: 1.5; color: #cbc5bd; } .drawn li:first-child { border-left: 0; padding-left: var(--edge); }
+.drawn li b { display: block; margin-bottom: 8px; font: 1.75rem/1.1 var(--font-display); color: #fff; }
+/* healing: one fine line down the days, beside the tall photo */
+.heal { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 104px); padding: clamp(64px, 8vw, 130px) var(--edge); align-items: start; }
+.heal h2 { font-size: clamp(2.75rem, 1rem + 4.4vw, 6.5rem); max-width: 11ch; } .heal > div > p { margin-top: 18px; max-width: 44ch; line-height: 1.5; color: var(--muted); }
+.days { position: relative; margin: 40px 0 0; padding: 0; list-style: none; display: grid; } .days::before { content: ""; position: absolute; left: 5px; top: 12px; bottom: 12px; border-left: 1.2px solid var(--ink); }
+.days li { position: relative; display: grid; grid-template-columns: 8ch 1fr; gap: 16px; padding: 12px 0 12px 32px; line-height: 1.45; } .days li::before { content: ""; position: absolute; left: 0; top: 17px; width: 11px; height: 11px; border-radius: 50%; background: var(--paper); border: 1.2px solid var(--ink); } .days li:last-child::before { background: var(--ink); }
+.days li b { font: 500 1.25rem/1.2 var(--font-body); }
+.heal img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+footer { padding: clamp(56px, 7vw, 110px) var(--edge) 36px; border-top: 1px solid var(--ink); } footer .big { font: clamp(3rem, 1rem + 7vw, 10rem)/.92 var(--font-display); } footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; margin-top: 44px; font-size: .9375rem; color: var(--muted); }
+@media (max-width: 860px) {
+  header nav a:not(:first-child):not(:last-child) { display: none; }
+  .reach { aspect-ratio: 5 / 4; } .hero h1 { position: static; white-space: normal; }
+  .lead { padding: 20px var(--edge) 0; font-size: clamp(2.75rem, 13vw, 4rem); }
+  .tool { grid-template-columns: 1fr; border-top: 1px solid var(--ink); margin-top: 20px; } .tool > * { border-left: 0; border-top: 1px solid var(--ink); padding-inline: var(--edge); } .tool > :first-child { border-top: 0; }
+  .intro { grid-template-columns: 1fr; }
+  .drawn h2 { position: static; width: auto; padding: 36px var(--edge) 8px; } .drawn img { height: 52svh; } .drawn ol { grid-template-columns: 1fr; border-top: 0; } .drawn li { border-left: 0; border-top: 1px solid #efebe633; padding: 20px var(--edge); }
+  .heal { grid-template-columns: 1fr; } .heal img { aspect-ratio: 4 / 5; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the sizes</a>
+<header><nav aria-label="Main"><a href="#main">Hairline</a><a href="#drawn">How it goes</a><a href="#heal">Healing</a><a href="#hours">Book</a></nav></header>
+<main id="main">
+<div class="hero"><div class="reach" id="reach"><div class="frame">
+  <img src="photo/reach.webp" srcset="photo/reach-s.webp 800w, photo/reach.webp 1200w" sizes="(max-width: 860px) 210vw, 100vw" width="1200" height="450" alt="A bare forearm reaches across the frame, palm up, with a fine-line triangle, two thin bands and a green watch.">
+  <svg class="measure" viewBox="0 0 1200 450" preserveAspectRatio="none" aria-hidden="true"><line x1="452" y1="192" x2="452" y2="288"/><line x1="444" y1="192" x2="460" y2="192"/><line x1="444" y1="288" x2="460" y2="288"/><text x="452" y="312" text-anchor="middle">5 cm</text></svg>
+  <div class="arm" id="arm"><div class="ring" id="ring" role="slider" tabindex="0" aria-label="Where on the forearm" aria-valuemin="0" aria-valuemax="17" aria-valuenow="9" aria-valuetext="9 cm from the elbow end, free skin" style="--x: 15%; --y: 50.3%; --d: 7%">
+    <svg viewBox="-50 -50 100 100" aria-hidden="true"><circle class="edge" r="50"/><path class="ink" id="ink" d=""/></svg><span class="tag" id="tag">4 cm</span>
+  </div></div>
+</div></div><h1 class="lead"><span class="a">How big</span> <span class="b">is small, on you?</span></h1></div>
+<section class="tool" aria-label="Size it">
+  <div class="across"><label class="lbl" for="cm">Across</label><output id="cmOut" for="cm">4 cm</output><input type="range" id="cm" min="1" max="8" step=".5" value="4" aria-valuetext="4 centimetres"></div>
+  <fieldset class="styles"><legend>Line</legend><label><input type="radio" name="line" value="fine" checked>Fine line</label><label class="bd"><input type="radio" name="line" value="bold">Bold line</label><label class="dt"><input type="radio" name="line" value="dot">Dotwork</label></fieldset>
+  <div class="quote" aria-live="polite"><span class="lbl">On this arm</span><b id="price">About 1 hour, €120</b><span id="note">On free skin, between the triangle and the two bands.</span><p class="hint">Drag the ring, or give it focus and use the arrow keys.</p></div>
+  <div><button class="btn" id="ask" type="button">Ask for this size</button></div>
+</section>
+<section class="intro" aria-label="About the arm">
+  <p>The arm above is measured: its wrist is five centimetres across, so the ring is true to size.</p>
+  <p>Fine line is a few hairs wide. It holds detail up close and loses it from a metre away, so size is the first thing we talk about, before any drawing.</p>
+</section>
+<section class="drawn" id="drawn" aria-labelledby="dr-h">
+  <div class="pic"><img src="photo/drawing.webp" srcset="photo/drawing-s.webp 900w, photo/drawing.webp 1920w" sizes="100vw" width="1920" height="1280" alt="A tattoo artist with tattooed arms leans over a table, drawing with a fine pen." loading="lazy">
+  <h2 id="dr-h">Drawn on paper, then on you</h2></div>
+  <ol role="list">
+    <li><b>Twenty minutes, free</b>Bring a picture or an idea. We tell you what fine line can and cannot hold.</li>
+    <li><b>A drawing by Friday</b>One round of changes is in the price; after that we start again together.</li>
+    <li><b>A stencil on your skin</b>You walk around with it for ten minutes before a single needle moves.</li>
+    <li><b>The session</b>One artist, the door closed, your own music if you like.</li>
+  </ol>
+</section>
+<section class="heal" id="heal" aria-labelledby="he-h">
+  <img src="photo/water.webp" width="1200" height="1798" alt="A tattooed arm reaches down and touches the surface of a still lake with one finger." loading="lazy">
+  <div>
+    <h2 id="he-h">Fine lines heal in a week, but water waits two</h2>
+    <p>Thin lines close in days, but they also blur if you soak them. So the lake, the pool and the bath wait for two weeks.</p>
+    <ol class="days" role="list">
+      <li><b>Day 1</b><span>Film stays on for three hours, then wash with lukewarm water and plain soap.</span></li>
+      <li><b>Day 3</b><span>A thin layer of unscented cream, twice a day. It itches; let it.</span></li>
+      <li><b>Day 7</b><span>Flakes come off by themselves. Do not help them.</span></li>
+      <li><b>Day 14</b><span>Swimming again. Sun cream on it from now on, always.</span></li>
+      <li><b>Day 42</b><span>Come back and we touch up any line that faded, free.</span></li>
+    </ol>
+  </div>
+</section>
+</main>
+<footer id="hours"><p class="big">By appointment, Tuesday to Saturday</p><div class="row"><span>Hairline does not exist. Made as a design for the skill, with photos that are free to use.</span><span>Eighteen and over, with ID. No exceptions, no hands, no faces.</span></div></footer>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const ring = $('#ring'), arm = $('#arm'), cm = $('#cm'), cmOut = $('#cmOut'), tag = $('#tag'), ink = $('#ink'), price = $('#price'), note = $('#note'), ask = $('#ask');
+// the photo is 1200 by 750; the wrist is 105 px across, about 5 cm, so 21 px to a centimetre
+const W = 1200, H = 450, PX = 21, WATCH = 372;
+const top = (x) => 150 + x * 35 / 380, bottom = (x) => 300 - x * 10 / 380, mid = (x) => (top(x) + bottom(x)) / 2;
+const marks = [{ from: 15, to: 135, what: 'the triangle' }, { from: 226, to: 282, what: 'the two bands' }];
+let x = 180; // px in the photo, along the arm
+// three fine-line motifs, drawn in a 100 by 100 box
+const motif = 'M-30 18 C -18 -6 -6 -6 0 10 S 18 26 30 2 M-36 30 H36 M0 -34 V-20 M-22 -24 L-15 -14 M22 -24 L15 -14 M-10 -2 a10 10 0 0 1 20 0';
+ink.setAttribute('d', motif);
+function line() { return document.querySelector('[name=line]:checked').value; }
+function show() {
+  const d = +cm.value, r = d * PX / 2, max = WATCH - r, min = Math.max(r, 0);
+  x = Math.min(Math.max(x, min), Math.max(min, max));
+  ring.style.setProperty('--x', (x / W * 100) + '%'); ring.style.setProperty('--y', (mid(x) / H * 100) + '%'); ring.style.setProperty('--d', (d * PX / W * 100) + '%');
+  ring.classList.toggle('dot', line() === 'dot'); ring.style.setProperty('--w', line() === 'bold' ? 2.6 : 1.2);
+  const fromElbow = Math.round((x) / PX), across = (bottom(x) - top(x)) / PX;
+  cmOut.textContent = tag.textContent = `${d} cm`; cm.setAttribute('aria-valuetext', `${d} centimetres`);
+  // time: setting up, then area times a rate per line; price per started quarter hour, €90 at least
+  const rate = { fine: 2.2, bold: 3.2, dot: 5.5 }[line()], min_ = Math.round(25 + d * d * rate), cost = Math.max(90, Math.ceil(min_ / 15) * 30);
+  const hours = min_ < 50 ? `${Math.round(min_ / 5) * 5} minutes` : `${(Math.round(min_ / 30) / 2).toString().replace('.5', '½')} hour${min_ >= 75 ? 's' : ''}`;
+  price.textContent = `About ${hours}, €${cost}`;
+  const over = marks.find((m) => x + r > m.from && x - r < m.to);
+  let where = over ? `It touches ${over.what}. Covering or joining a tattoo is a longer talk; we do that face to face.` : `On free skin, ${x < 15 + r ? 'by the elbow' : x < 226 ? 'between the triangle and the two bands' : 'between the bands and the watch'}.`;
+  if (d > across) where = `At ${d} cm it is wider than the arm here (${across.toFixed(1)} cm), so it wraps round. We draw that on you, not on paper.`;
+  else if (d <= 1) where += ' One centimetre is the smallest we do: smaller and the lines run together in a few years.';
+  note.textContent = where;
+  ring.setAttribute('aria-valuenow', fromElbow); ring.setAttribute('aria-valuetext', `${fromElbow} cm from the elbow end, ${over ? 'on ' + over.what : 'free skin'}`);
+  ask.disabled = false; ask.textContent = 'Ask for this size';
+}
+// drag along the arm only: the ring follows the arm's centre line
+let drag = false;
+ring.addEventListener('pointerdown', (e) => { drag = true; ring.setPointerCapture(e.pointerId); });
+ring.addEventListener('pointermove', (e) => { if (!drag) return; const b = arm.getBoundingClientRect(); x = (e.clientX - b.left) / b.width * W; show(); });
+ring.addEventListener('pointerup', () => { drag = false; });
+ring.addEventListener('keydown', (e) => { const step = { ArrowLeft: -PX, ArrowDown: -PX, ArrowRight: PX, ArrowUp: PX, Home: -999, End: 999 }[e.key]; if (step) { e.preventDefault(); x += step; show(); } });
+cm.addEventListener('input', show); document.querySelectorAll('[name=line]').forEach((r) => r.addEventListener('change', show));
+ask.addEventListener('click', () => { note.textContent = `Sent: ${cm.value} cm, ${{ fine: 'fine line', bold: 'bold line', dot: 'dotwork' }[line()]}, inner forearm. We answer within two working days with a time for the free talk.`; ask.disabled = true; ask.textContent = 'Sent'; });
+show();
+</script>
+</body>
+</html>

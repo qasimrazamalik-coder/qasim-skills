@@ -1,0 +1,43 @@
+/*
+ * scene.css: for a directed page, on top of base.css. Full pictures, a menu that fills the phone, scenes that hold.
+ * Works with scene.js. The colours behind the text change here, so lines and outlines follow the text.
+ */
+@layer base {
+  html { scroll-padding-top: 5rem; }
+  :target { scroll-margin-top: 0; }
+  body { line-height: 1.5; }
+  p { max-width: 58ch; }
+  fieldset, legend { margin: 0; padding: 0; border: 0; }
+  svg, canvas { height: auto; }
+  button { padding: 0; border: 0; background: none; text-align: inherit; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+}
+html:not(.js) .needs-js { display: none !important; } /* on controls that do nothing without the script */
+
+/*
+ * The top of the page: <header class="top"> <a class="top__name">, <button class="top__menu" hidden>, <nav>.
+ * On a phone the nav becomes a full screen with the same links, large. Without script it stays a row that wraps.
+ */
+.top { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; padding: .75rem var(--edge); }
+.top nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.75rem; }
+.top nav a, .top__name { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.top nav a:hover { text-decoration: underline; }
+.top__menu { min-height: 44px; padding: 0 .25rem; z-index: 2; }
+@media (max-width: 759px) {
+  .js .top__name { position: relative; z-index: 2; }
+  .js .top nav { position: fixed; inset: 0; z-index: 1; height: 100dvh; flex-direction: column; flex-wrap: nowrap; align-items: flex-start; justify-content: flex-end; gap: .15rem; padding: 6rem var(--edge) 2.5rem; overflow-y: auto; background: var(--menu-paper, var(--paper)); color: var(--menu-ink, var(--ink)); visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path .5s cubic-bezier(.7, 0, .2, 1), visibility 0s .5s; }
+  .js .top nav a { flex: none; font: var(--display-weight, 400) clamp(2.25rem, 12vw, 3.5rem)/1.12 var(--font-display); letter-spacing: var(--display-tracking, -.03em); }
+  .js .top.is-open nav { visibility: visible; clip-path: inset(0); transition-delay: 0s; }
+  .js .top.is-open :is(.top__name, .top__menu) { color: var(--menu-ink, var(--ink)); }
+}
+
+/* A scene that stays while you scroll through it: .hold is the distance, .hold__view the screen. hold() in scene.js writes --p. */
+.hold { --p: 0; position: relative; }
+.hold__view { position: relative; min-height: 100svh; overflow: clip; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .hold { height: var(--length, 400vh); }
+  .js .hold__view { position: sticky; top: 0; height: 100svh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}

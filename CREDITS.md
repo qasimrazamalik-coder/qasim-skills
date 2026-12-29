@@ -367,3 +367,15 @@ Licence texts, where provided, are in `licenses/` and inside each skill folder. 
 - [zhsaikot/AI-skills-zhs](https://github.com/zhsaikot/AI-skills-zhs) — MIT
 - [zidsa/zid-agent-skill](https://github.com/zidsa/zid-agent-skill) — MIT
 - [ziva-sh/godot-skills](https://github.com/ziva-sh/godot-skills) — MIT
+- [JayavandePol/Handcraft](https://github.com/JayavandePol/Handcraft) — MIT
+- [MengTo/Skills](https://github.com/MengTo/Skills) — MIT
+- [anthropics/skills](https://github.com/anthropics/skills) — Apache-2.0
+- [dominikmartn/hue](https://github.com/dominikmartn/hue) — MIT
+- [iamaanahmad/agents-video-editing-skills](https://github.com/iamaanahmad/agents-video-editing-skills) — MIT
+- [isatimur/brochure-md](https://github.com/isatimur/brochure-md) — MIT
+- [kimslawson/prepress-pdf-skill](https://github.com/kimslawson/prepress-pdf-skill) — MIT
+- [lexislav/skills](https://github.com/lexislav/skills) — MIT
+- [skillandhq/creative-skills](https://github.com/skillandhq/creative-skills) — Apache-2.0
+- [social-media-skills/video-editing-skill](https://github.com/social-media-skills/video-editing-skill) — MIT
+- [stanesjenson11-lgtm/Folio---Claude-Design-Skill-For-Poster-Brochure-Magazine](https://github.com/stanesjenson11-lgtm/Folio---Claude-Design-Skill-For-Poster-Brochure-Magazine) — Apache-2.0
+- [vidmoat/skills](https://github.com/vidmoat/skills) — text CC-BY-4.0, scripts Apache-2.0. Credit: "Vidmoat Skills contributors"

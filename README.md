@@ -5,7 +5,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/license-MIT-7c5cff">
   <img src="https://img.shields.io/badge/core%20skills-169-2de2b6">
-  <img src="https://img.shields.io/badge/add--on%20packs-12-4da3ff">
+  <img src="https://img.shields.io/badge/add--on%20packs-15-4da3ff">
   <img src="https://img.shields.io/badge/skills%20in%20packs-3000%2B-ff8a3d">
   <img src="https://img.shields.io/badge/works%20in-Claude%20%7C%20Claude%20Code%20%7C%20Codex-0b1020">
   <img src="https://img.shields.io/badge/cost-%240%20free%20%26%20open--source-2de2b6">
@@ -128,6 +128,9 @@ Opened only when the task needs them:
 | flutter | 210 | Flutter / Dart app development |
 | godot | 156 | Godot engine & GDScript |
 | context-engineering | 68 | Agent context & prompt engineering |
+| web-design-plus | 122 | Distinctive website styles, layouts, scroll and WebGL effects, site review and speed |
+| video-editing | 81 | Cutting, captions, colour, pacing, shorts, reels, podcasts, YouTube |
+| print-design | 14 | Brochures, pamphlets, flyers, posters, menus, business cards, print-ready PDFs |
 | webdev | 40 | React, Next.js, Svelte, Vue, Astro, Tailwind, WebGL |
 | openchatcut | 32 | Timeline video editing |
 | blender-pro | 28 | Deep Blender workflows |
