@@ -152,7 +152,7 @@ def build_prompt(task, chosen, budget):
             + '\n\n'.join(parts) + '\n\n<task>\n' + task + '\n</task>')
 
 
-def ollama(task, chosen, model, budget, host):
+def ollama(task, chosen, model, budget, host, think=False):
     def call(path, body=None):
         req = urllib.request.Request(host + path, json.dumps(body).encode() if body else None, {'Content-Type': 'application/json'})
         return urllib.request.urlopen(req, timeout=900)
@@ -164,14 +164,33 @@ def ollama(task, chosen, model, budget, host):
         sys.exit('Ollama has no models yet. Get one with: ollama pull qwen3:8b')
     model = model or models[0]
     print('Model: %s\nSkills: %s\n' % (model, ', '.join(r['id'] for r in chosen)), flush=True)
-    body = {'model': model, 'stream': True, 'options': {'num_ctx': max(8192, budget // 3 + 4096)},
+    # num_predict stops small models that would otherwise repeat themselves for ever
+    body = {'model': model, 'stream': True, 'think': think,
+            'options': {'num_ctx': max(8192, budget // 3 + 4096), 'num_predict': 4096},
             'messages': [{'role': 'user', 'content': build_prompt(task, chosen, budget)}]}
     try:
-        for line in call('/api/chat', body):
+        try:
+            stream = call('/api/chat', body)
+        except urllib.error.HTTPError as e:
+            if e.code != 400:
+                raise
+            body.pop('think')  # older models do not know this option
+            stream = call('/api/chat', body)
+        dots = 0
+        for line in stream:
             d = json.loads(line)
             if d.get('error'):
                 sys.exit('Ollama error: ' + d['error'])
-            print(d.get('message', {}).get('content', ''), end='', flush=True)
+            m = d.get('message', {})
+            if m.get('thinking'):
+                dots += 1
+                if dots % 50 == 1:
+                    print('.', end='', file=sys.stderr, flush=True)
+            print(m.get('content', ''), end='', flush=True)
+            if d.get('done'):
+                if d.get('done_reason') == 'length':
+                    print('\n[Stopped: the answer reached the length limit. Try a bigger model.]')
+                break
     except urllib.error.HTTPError as e:
         sys.exit('Ollama error: ' + e.read().decode('utf-8', 'replace'))
     print()
@@ -225,6 +244,7 @@ def main():
     p.add_argument('--model')
     p.add_argument('--budget', type=int, default=24000, help='most characters of skill text to send')
     p.add_argument('--host', default='http://localhost:11434')
+    p.add_argument('--think', action='store_true', help='let a reasoning model think first (slower)')
     p.add_argument('--json', action='store_true')
     a = p.parse_args()
     text = ' '.join(a.text)
@@ -252,7 +272,7 @@ def main():
     elif a.command == 'prompt':
         print(build_prompt(text, chosen, a.budget))
     else:
-        ollama(text, chosen, a.model, a.budget, a.host.rstrip('/'))
+        ollama(text, chosen, a.model, a.budget, a.host.rstrip('/'), a.think)
 
 
 if __name__ == '__main__':

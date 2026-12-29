@@ -88,7 +88,7 @@ The ones worth knowing by name:
 3. **Windows:** double-click **`INSTALL.cmd`**. **macOS / Linux:** run `sh install.sh`. Needs Python 3.8+.
 4. Restart your AI tool and say **"use the required skills"** + your task.
 
-The installer adds **one** small skill to `~/.agents/skills` and `~/.claude/skills` and points it at this library. Your other skills are not touched, and an older copy of the same skill is backed up in `_backup/`.
+The installer adds **one** small skill to `~/.agents/skills` and `~/.claude/skills` and points it at this library. It also adds a short marked note to `~/.codex/AGENTS.md` if you use Codex, because Codex hides skills when very many are installed. Your other skills are not touched, and an older copy of the same skill is backed up in `_backup/`.
 
 ### Claude (web / desktop) — plugin
 Download **`qasim-skills.plugin`** from the [latest release](../../releases/latest) and add it under **Customize → Plugins → Add → Upload plugin**. It is small on purpose: in a chat that can run code, it downloads this library when a task needs it.
