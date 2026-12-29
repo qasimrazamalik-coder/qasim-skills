@@ -193,6 +193,28 @@ def check():
     return 1 if bad else 0
 
 
+def sync_indexes(rows):
+    """Add new skills to each pack's INDEX.md and drop rows for skills that are gone."""
+    packs = {}
+    for r in rows:
+        parts = r['path'].split('/')
+        if parts[0] == 'packs' and len(parts) == 4:
+            packs.setdefault(parts[1], {})[parts[2]] = r['description']
+    for pack, have in packs.items():
+        path = os.path.join(ROOT, 'packs', pack, 'INDEX.md')
+        old = read(path) if os.path.exists(path) else '# %s pack\n\n| Skill | What it does |\n|---|---|\n' % pack
+        row = re.compile(r'^\|\s*`([^`]+)`.*$')
+        listed = {m.group(1) for m in map(row.match, old.split('\n')) if m}
+        if listed == set(have):
+            continue
+        lines = [l for l in old.rstrip('\n').split('\n') if not row.match(l) or row.match(l).group(1) in have]
+        lines += ['| `%s` | %s |' % (k, have[k][:160].replace('|', '/')) for k in sorted(set(have) - listed)]
+        lines[0] = '# %s pack — %d skills' % (pack, len(have))
+        with open(path, 'w', encoding='utf-8', newline='\n') as f:
+            f.write('\n'.join(lines) + '\n')
+        print('updated packs/%s/INDEX.md' % pack)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('command', choices=['find', 'show', 'prompt', 'ollama', 'check', 'index'])
@@ -212,6 +234,7 @@ def main():
         rows = scan()
         with open(CATALOG, 'w', encoding='utf-8', newline='\n') as f:
             f.write('[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False) for r in rows) + '\n]\n')
+        sync_indexes(rows)
         return print('%d skills in catalog.json' % len(rows))
     if not text:
         p.error('add a task or a skill name in quotes')

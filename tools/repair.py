@@ -64,6 +64,15 @@ def fix(path):
     except Exception:
         why.append('header unreadable')
         head = set_key(head, 'description', raw(head, 'description'))
+        lines = head.split('\n')
+        for i, line in enumerate(lines):
+            m2 = re.match(r'([A-Za-z_-]+):[ \t]+(\S.*)$', line)
+            if m2 and not (i + 1 < len(lines) and lines[i + 1][:1] in ' \t'):
+                try:
+                    yaml.safe_load(line)
+                except Exception:
+                    lines[i] = '%s: %s' % (m2.group(1), q(m2.group(2).strip('"\'')))
+        head = '\n'.join(lines)
         try:
             meta = yaml.safe_load(head)
         except Exception:
