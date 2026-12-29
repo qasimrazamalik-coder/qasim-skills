@@ -1,5 +1,5 @@
 ---
-name: "WooCommerce Store"
+name: "woocommerce-store"
 description: "Integrate a real WooCommerce store into a WordPress theme: model simple and variable products with attributes and variations, configure currency, cart, coupon, shipping, tax, checkout fields, payment methods, reviews, HPOS-compatible orders, and test the complete purchase flow. Use when building or fixing an online store."
 license: MIT
 compatibility: OpenCode, Claude Code, Codex, Cursor

@@ -1,4 +1,6 @@
 ---
+description: "E-Commerce Feed Management. AI-powered product feed management and monitoring skill. Designs feed health checks, sync error diagnostics, missing SKU detection, and attribute completeness validation for e-commerce product catalogs."
+name: "ecommerce-feed-management"
 nexscope:
   name: "E-Commerce Feed Management"
   category: "Monitoring & Alerts"

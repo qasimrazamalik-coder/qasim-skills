@@ -1,5 +1,5 @@
 ---
-name: Stripe Payments
+name: "stripe-payments-claude-offic"
 description: Automate Stripe payment processing, subscription management, invoicing, and financial reporting
 version: 1.0.0
 author: Claude Office Skills

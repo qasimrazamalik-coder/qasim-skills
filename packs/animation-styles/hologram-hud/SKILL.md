@@ -1,6 +1,6 @@
 ---
 name: hologram-hud
-description: Makes a 6 s holographic HUD animation of an original quadcopter wireframe: luminous cyan lines on near-black, a scan line revealing the drone, a slow turn, pulsing rotor rings, orbiting HUD arcs and callouts to the motors, camera and frame. Use when the user runs /hologram-hud or asks for a hologram, sci-fi HUD or wireframe tech reveal.
+description: "Makes a 6 s holographic HUD animation of an original quadcopter wireframe: luminous cyan lines on near-black, a scan line revealing the drone, a slow turn, pulsing rotor rings, orbiting HUD arcs and callouts to the motors, camera and frame. Use when the user runs /hologram-hud or asks for a hologram, sci-fi HUD or wireframe tech reveal."
 ---
 
 # /hologram-hud

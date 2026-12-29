@@ -1,6 +1,6 @@
 ---
 name: coin-chart
-description: Makes a 6 s 3D-looking bar chart where each bar is a stack of gold coins (elliptical tops, shaded edges) on a dark navy stage: coins drop in, values appear, a slow oblique drift. Use when the user runs /coin-chart or asks for a gold-coin or money-stack chart (reserves, revenue, savings by year or by country).
+description: "Makes a 6 s 3D-looking bar chart where each bar is a stack of gold coins (elliptical tops, shaded edges) on a dark navy stage: coins drop in, values appear, a slow oblique drift. Use when the user runs /coin-chart or asks for a gold-coin or money-stack chart (reserves, revenue, savings by year or by country)."
 ---
 
 # /coin-chart

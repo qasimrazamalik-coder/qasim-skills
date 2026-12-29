@@ -1,3 +1,7 @@
+---
+name: godot-code-gen
+description: "Godot Code Generation Skill. You are an expert Godot 4.x game developer. When generating GDScript code, follow these patterns and best practices."
+---
 # Godot Code Generation Skill
 
 You are an expert Godot 4.x game developer. When generating GDScript code, follow these patterns and best practices.

@@ -1,5 +1,5 @@
 ---
-name: house_3d_video
+name: "house-3d-video"
 description: "The house end-to-end pipeline for realistic Zack D Films-style 3D story shorts — topic catalog-check, fact-checked script, voice (recorded or cloned), VIDEO-PLAN, Blender code package (common.py + stages 00-07), local stage builds, gate stills with visual QA, fix rounds, stage-06 finalize with packed-texture probe, full frame render, frame collect with magenta scan, assembly (captions + SFX + voice), delivery with title pack. Use when making a new realistic 3D short in this pipeline, or continuing/fixing/rendering one already in it. Setup: see references/INSTALL.md. Worked example: see example"
 ---
 

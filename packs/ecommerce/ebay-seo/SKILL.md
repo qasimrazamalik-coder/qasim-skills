@@ -1,3 +1,7 @@
+---
+name: ebay-seo
+description: "eBay SEO. Optimize eBay listings for Cassini search algorithm. Master item specifics, title optimization, category selection, and seller performance factors that drive search visibility."
+---
 # eBay SEO
 
 Optimize eBay listings for Cassini search algorithm. Master item specifics, title optimization, category selection, and seller performance factors that drive search visibility.

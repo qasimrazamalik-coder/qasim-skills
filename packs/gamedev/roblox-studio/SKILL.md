@@ -1,5 +1,5 @@
 ---
-name: Roblox Studio
+name: "roblox-studio"
 description: Operate Roblox Studio through the Roblox_Studio MCP server. Use for any task that touches a live Roblox place - creating parts/models/scripts, inspecting the DataModel, playtesting, simulating input, capturing screenshots, debugging with breakpoints, profiling performance, or generating meshes and materials with AI. Also use when the user says "in Studio", "in the place", "in Roblox", or asks to verify something visually in Roblox.
 ---
 

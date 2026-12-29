@@ -1,2 +1,2 @@
-Included packs: research, threejs, context-engineering, animation-styles, n8n, openchatcut, blender-pro, gamedev, roblox
-Laptop-only (too large for upload; in the full bundle at E:/ClaudeStudio/ai-skills-bundle/packs): trading, cybersecurity
+Included packs: animation-styles, blender-pro, context-engineering, ecommerce, flutter, gamedev, godot, n8n, openchatcut, print-design, research, sound-generation, threejs, video-editing, video-generation, web-design-plus, webdev
+Laptop-only (not in the public repo): trading, cybersecurity, roblox

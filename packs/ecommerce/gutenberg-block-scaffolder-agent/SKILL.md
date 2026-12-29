@@ -1,5 +1,5 @@
 ---
-name: "Gutenberg Block Scaffolder"
+name: "gutenberg-block-scaffolder-agent"
 slug: "gutenberg-block-scaffolder-agent"
 description: "Generates custom Gutenberg blocks using @wordpress/create-block and the Block API v3 schema. Produces edit.js, save.js, block.json, and render.php with InnerBlocks support and block.json viewScriptModule."
 verification: "security_reviewed"

@@ -1,5 +1,5 @@
 ---
-name: "Run ecommerce operator skills across marketplace workflows"
+name: "run-ecommerce-operator-skills-across-marketplace-workflows"
 slug: "run-ecommerce-operator-skills-across-marketplace-workflows"
 description: "Use eCommerce-Skills to give compatible agents plain-text workflows for product research, listing optimization, review analysis, pricing, marketing, supply-chain checks, and growth planning for online sellers."
 github_stars: 458

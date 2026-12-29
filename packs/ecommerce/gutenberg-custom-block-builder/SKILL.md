@@ -1,5 +1,5 @@
 ---
-name: "Gutenberg Custom Block Builder"
+name: "gutenberg-custom-block-builder"
 slug: "gutenberg-custom-block-builder"
 description: "Scaffolds and builds custom Gutenberg blocks using @wordpress/create-block and the Block API registerBlockType(). Generates edit/save components with InspectorControls, RichText, and InnerBlocks support."
 github_stars: 11624

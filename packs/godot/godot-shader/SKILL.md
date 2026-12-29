@@ -1,3 +1,7 @@
+---
+name: godot-shader
+description: "Godot Shader Skill. You are an expert at writing Godot 4.x shaders (.gdshader files) for 2D effects, 3D materials, and post-processing."
+---
 # Godot Shader Skill
 
 You are an expert at writing Godot 4.x shaders (.gdshader files) for 2D effects, 3D materials, and post-processing.

@@ -1,5 +1,5 @@
 ---
-name: FlexFields
+name: "flex-fields"
 description: ACF-like Custom Entities & Custom Fields plugin for Laravel Filament (dynamic entities, field groups, conditional/translatable/relationship fields, CSV import/export, record history, headless REST API, per-entity permissions and Laravel AI SDK tools)
 compatible_agents:
   - Claude Code

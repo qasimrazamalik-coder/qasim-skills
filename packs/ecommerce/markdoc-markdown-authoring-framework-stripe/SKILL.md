@@ -1,5 +1,5 @@
 ---
-name: "Markdoc Markdown-Based Authoring Framework by Stripe"
+name: "markdoc-markdown-authoring-framework-stripe"
 slug: "markdoc-markdown-authoring-framework-stripe"
 description: "Markdoc is a powerful Markdown-based authoring framework created by Stripe to power their public documentation. It extends Markdown with custom tags, functions, and variables for building structured documentation sites and content experiences."
 github_stars: 7949

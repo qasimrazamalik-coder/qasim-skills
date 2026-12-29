@@ -1,6 +1,6 @@
 ---
 name: neon-flight
-description: Makes a 6 s looping synthwave flight through a neon wireframe canyon: a perspective grid rushing toward camera, magenta and cyan ridges, a ringed planet on the horizon and a small title near the top. Use when the user runs /neon-flight or asks for a synthwave, retro-wave or neon canyon flythrough.
+description: "Makes a 6 s looping synthwave flight through a neon wireframe canyon: a perspective grid rushing toward camera, magenta and cyan ridges, a ringed planet on the horizon and a small title near the top. Use when the user runs /neon-flight or asks for a synthwave, retro-wave or neon canyon flythrough."
 ---
 
 # /neon-flight

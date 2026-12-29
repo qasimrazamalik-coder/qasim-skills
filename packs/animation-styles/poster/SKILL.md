@@ -1,6 +1,6 @@
 ---
 name: poster
-description: Makes a 6 s illustrated landscape poster animation in two looks: "travel" (layered mountains sliding up with parallax, a trail drawing to the summit, sun and an elegant title, muted teal, ochre and cream) or "watercolour" (paper, soft washes, a river revealing along its curve, trees blooming, slow push-in). Use when the user runs /poster or asks for a travel poster, a watercolour landscape or a scenic title card.
+description: "Makes a 6 s illustrated landscape poster animation in two looks: \"travel\" (layered mountains sliding up with parallax, a trail drawing to the summit, sun and an elegant title, muted teal, ochre and cream) or \"watercolour\" (paper, soft washes, a river revealing along its curve, trees blooming, slow push-in). Use when the user runs /poster or asks for a travel poster, a watercolour landscape or a scenic title card."
 ---
 
 # /poster

@@ -1,3 +1,7 @@
+---
+name: stripe-recipes
+description: "Stripe recipes. Provider value to use in every step: stripe."
+---
 # Stripe recipes
 
 Provider value to use in every step: `stripe`

@@ -1,5 +1,5 @@
 ---
-name: Supabase Gemini Deploy
+name: "supabase-gemini-deploy"
 description: Supabase Edge Function 部署 Gemini AI 代理的完整排查与修复 skill。覆盖 JWT 认证（ES256/HS256）、pgcrypto 扩展缺失、CORS、API Key 配置、计费 RPC 错误、速率限制等所有常见问题。当遇到 Edge Function 401/403/500 错误、Gemini 调用失败、计费系统错误时触发。
 version: 1.0.0
 category: deployment

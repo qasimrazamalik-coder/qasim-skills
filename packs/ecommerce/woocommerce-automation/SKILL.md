@@ -1,5 +1,5 @@
 ---
-name: WooCommerce Automation
+name: "woocommerce-automation"
 description: Automate WooCommerce e-commerce operations including orders, inventory, customers, and marketing
 version: 1.0.0
 author: Claude Office Skills

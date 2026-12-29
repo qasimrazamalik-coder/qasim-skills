@@ -379,3 +379,9 @@ Licence texts, where provided, are in `licenses/` and inside each skill folder. 
 - [social-media-skills/video-editing-skill](https://github.com/social-media-skills/video-editing-skill) — MIT
 - [stanesjenson11-lgtm/Folio---Claude-Design-Skill-For-Poster-Brochure-Magazine](https://github.com/stanesjenson11-lgtm/Folio---Claude-Design-Skill-For-Poster-Brochure-Magazine) — Apache-2.0
 - [vidmoat/skills](https://github.com/vidmoat/skills) — text CC-BY-4.0, scripts Apache-2.0. Credit: "Vidmoat Skills contributors"
+- [AIEGOBOT/agent-audio](https://github.com/AIEGOBOT/agent-audio) — MIT
+- [MCKRUZ/ComfyUI-Expert](https://github.com/MCKRUZ/ComfyUI-Expert) — MIT
+- [SlavaSexton/ComfyUI-Agent-Kit](https://github.com/SlavaSexton/ComfyUI-Agent-Kit) — Apache-2.0
+- [ashraful1971/kokoro](https://github.com/ashraful1971/kokoro) — MIT
+- [leemysw/yovoice](https://github.com/leemysw/yovoice) — Apache-2.0
+- [zysilm/ai-video-producer-skill](https://github.com/zysilm/ai-video-producer-skill) — MIT

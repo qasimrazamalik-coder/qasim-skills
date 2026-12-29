@@ -1,6 +1,6 @@
 ---
 name: looks
-description: Makes a 6 s character scene for a reel in one of nine visual styles: hologram, cyberpunk neon, paper cutout stop motion, technical blueprint, thermal camera, Japanese TV anime, ASCII terminal, watercolour or claymation. A worker walks across an office carrying a stack of papers and the top sheet slips. Use when the user runs /looks, asks to show the same scene in different art styles, or names one of these styles for a short character animation.
+description: "Makes a 6 s character scene for a reel in one of nine visual styles: hologram, cyberpunk neon, paper cutout stop motion, technical blueprint, thermal camera, Japanese TV anime, ASCII terminal, watercolour or claymation. A worker walks across an office carrying a stack of papers and the top sheet slips. Use when the user runs /looks, asks to show the same scene in different art styles, or names one of these styles for a short character animation."
 ---
 
 # /looks

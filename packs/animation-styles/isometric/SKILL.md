@@ -1,6 +1,6 @@
 ---
 name: isometric
-description: Makes a 6 s isometric explainer for a reel: a small power station on the left, cables on poles, pulses travelling to a house on the right whose windows light up, with a title and three horizontal labels. Cream ground, blue and warm yellow. Use when the user runs /isometric or asks for an isometric diagram of something flowing from a source to a home (power, water, internet, deliveries).
+description: "Makes a 6 s isometric explainer for a reel: a small power station on the left, cables on poles, pulses travelling to a house on the right whose windows light up, with a title and three horizontal labels. Cream ground, blue and warm yellow. Use when the user runs /isometric or asks for an isometric diagram of something flowing from a source to a home (power, water, internet, deliveries)."
 ---
 
 # /isometric

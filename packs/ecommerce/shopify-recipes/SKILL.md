@@ -1,3 +1,7 @@
+---
+name: shopify-recipes
+description: "Shopify recipes. Provider value to use in every step: shopify."
+---
 # Shopify recipes
 
 Provider value to use in every step: `shopify`

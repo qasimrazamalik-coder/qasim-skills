@@ -1,3 +1,7 @@
+---
+name: magento-recipes
+description: "Magento 2 recipes. Provider value to use in every step: magento."
+---
 # Magento 2 recipes
 
 Provider value to use in every step: `magento`

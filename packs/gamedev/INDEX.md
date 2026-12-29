@@ -1,4 +1,4 @@
-# gamedev pack — 1169 skills
+# gamedev pack — 1159 skills
 
 Game development across engines: Unity, Unreal, Phaser, Bevy, three.js, Roblox, plus design/art/audio/ship workflows.
 
@@ -108,8 +108,6 @@ Say "use all the required skills" (or name this topic) and the router loads the 
 | `auth-login` | Signing users in and keeping them signed in — OAuth 2 (authorization code + PKCE, or the backend's token endpoint for first-party login), access and refresh tok |
 | `babylonjs-engine` | Comprehensive skill for Babylon.js 3D web rendering engine. Use this skill when building real-time 3D experiences, browser-based games, interactive visualizatio |
 | `backend-production-deploy` | NestJS + Prisma 后端生产部署 SOP — ask-before-write、dry-run rsync、uploads 双向补齐、Prisma db push、PM2 restart、健康检查。适用于「本地代码 + 远程 SSH 服务器 + PM2 + Nginx」架构。 |
-| `bad-cross-ref` | Fixture skill with a broken cross-reference |
-| `bad-frontmatter` | Bad Frontmatter Fixture |
 | `balance-check` | Check game balance — damage formulas, XP curves, drop rates, difficulty scaling. Verifies formulas are explicit and values are in config, not magic numbers. |
 | `balance-check-bullish0x` | Analyzes game balance data files, formulas, and configuration to identify outliers, broken progressions, degenerate strategies, and economy imbalances. Use afte |
 | `balance-check-donchitos` | Find balance outliers, broken progressions, degenerate strategies, economy imbalances in formulas and data. 'Check game balance'. |
@@ -578,14 +576,6 @@ Say "use all the required skills" (or name this topic) and the router loads the 
 | `godot-ui-control` | > |
 | `gptk-steam-game` | >- |
 | `gpu-optimization` | Reducing GPU cost once profiling has shown the frame is GPU-bound - draw calls and batching, overdraw and transparency, shader complexity, resolution and fill r |
-| `graders` | type: tool_used |
-| `graders-14` | type: tool_used |
-| `graders-15` | type: tool_used |
-| `graders-16` | type: tool_used |
-| `graders-17` | type: tool_used |
-| `graders-19` | type: tool_used |
-| `graders-20` | type: tool_used |
-| `graders-3` | type: tool_used |
 | `gstack-game` | | |
 | `guard` | Full safety mode. Combines /careful (destructive command warnings) with file scope restriction. Prevents editing files outside a specified directory. |
 | `health-combat-system` | Health and combat system including damage, healing, armor, status effects, and combat mechanics |

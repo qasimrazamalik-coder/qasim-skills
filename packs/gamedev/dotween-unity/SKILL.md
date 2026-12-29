@@ -1,5 +1,5 @@
 ---
-name: doTween-unity
+name: "dotween-unity"
 description: DOTween Unity 动画插件。用于补间动画、UI 过渡、相机震动、序列、TextMeshPro 动画以及 Unity 中任何动画需求。此 Skill 应用于 Unity 项目中与 DOTween 动画系统相关的所有任务。
 ---
 

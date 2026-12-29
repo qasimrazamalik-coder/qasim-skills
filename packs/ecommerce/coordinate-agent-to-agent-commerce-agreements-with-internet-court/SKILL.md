@@ -1,5 +1,5 @@
 ---
-name: "Coordinate agent-to-agent commerce agreements with Internet Court"
+name: "coordinate-agent-to-agent-commerce-agreements-with-internet-cour"
 slug: "coordinate-agent-to-agent-commerce-agreements-with-internet-court"
 description: "Route identity, negotiation, delegated permissions, x402 payments, escrow, execution, and dispute review through one Claude Code skill for agent commerce deals."
 github_stars: 3821

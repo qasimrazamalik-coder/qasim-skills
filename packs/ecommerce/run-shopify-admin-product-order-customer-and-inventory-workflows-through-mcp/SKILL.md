@@ -1,5 +1,5 @@
 ---
-name: "Run Shopify Admin product order customer and inventory workflows through MCP"
+name: "run-shopify-admin-product-order-customer-and-inventory-workflows"
 slug: "run-shopify-admin-product-order-customer-and-inventory-workflows-through-mcp"
 description: "Expose Shopify Admin API operations to MCP clients for supervised ecommerce catalog, order, customer, and inventory work."
 github_stars: 15

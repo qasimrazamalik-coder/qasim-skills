@@ -1,3 +1,7 @@
+---
+name: pnpm
+description: "pnpm. pnpm is the package manager for Storefront Application V3. Always use pnpm and pnpm exec to run scripts and commands—never npm, npx, yarn, or pnpx."
+---
 # pnpm
 
 pnpm is the package manager for Storefront Application V3. Always use `pnpm` and `pnpm exec` to run scripts and commands—never `npm`, `npx`, `yarn`, or `pnpx`.

@@ -1,3 +1,7 @@
+---
+name: woocommerce-recipes
+description: "WooCommerce recipes. Provider value to use in every step: woocommerce."
+---
 # WooCommerce recipes
 
 Provider value to use in every step: `woocommerce`

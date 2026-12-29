@@ -1,50 +1,67 @@
 ---
 name: use-all-required-skills
-description: Use when the user says "use all the required skills", "use all skills", "use required skills", or anything about using skills, or is unsure which skill fits. Reads the task (and the project) and loads only the 1-4 skills that match across content, video, animation, 3D, games, Godot, Flutter, web, e-commerce (WordPress/WooCommerce/Shopify/Stripe), design, code, AI agents, research, security and trading - opening a domain pack only when the task needs it.
+description: Use when the user says "use all the required skills", "use the required skills", "use all skills", "use my skills", or anything about using skills, or is unsure which skill fits. Finds and loads only the 1-4 matching skills from a 3,600+ skill library - content, video, sound, animation, 3D, print and brochures, websites, games, Godot, Flutter, e-commerce, code, AI agents and research.
 ---
 
-# Use all the required skills — the intelligent skill caller
+# Use all the required skills
 
-Works in **any agent that reads SKILL.md**: Claude, Claude Code, Codex / GPT, Cursor, Gemini CLI, Copilot, Cline, Windsurf, DeepSeek-driven agents, and more. Nothing to convert.
+One small skill that finds the right ones in the qasim-skills library. It works in any agent that reads files: Claude, Claude Code, Codex / GPT, Cursor, Gemini CLI, Copilot and others.
 
-## How to route
+## 1. Find the library
 
-1. **Read the task and detect the stack.** Use what the user said plus signals in the project folder:
-   - `project.godot` / `.gd` files → **godot** pack
-   - `*.uproject` → Unreal (**gamedev**); `ProjectSettings/` or `.unity` → Unity (**gamedev**); `package.json` with phaser/babylon/three/pixi, or a web game → **gamedev** / **webdev**
-   - `pubspec.yaml` / `.dart` → **flutter** pack
-   - `wp-config.php`, `style.css` with a WordPress header, `woocommerce`, a Shopify theme (`*.liquid`, `config/settings_schema.json`), or Stripe integration → **ecommerce** pack
-   - `next.config.*`, `svelte.config.*`, `vite.config.*`, `astro.config.*`, `tailwind.config.*`, React/Vue project → **webdev** pack
-   - no engine/stack → pick by topic (content, video, 3D, design, research, security, trading).
-2. **Pick ONLY the 1-4 skills that fit. Name them in one line, then start. Never load everything.**
-3. Order of work: study the source → plan → build → review.
-4. Say it back the user's way: if they describe the result, describe what they'll see; if they talk engine/code, be precise.
+The library is the folder that holds `tools/skills.py`, `skills/` and `packs/`. Use the first of these that exists:
 
-## Domain packs (opt-in — never loaded by default)
+1. The path written in `library-path.txt` beside this file (the installer writes it).
+2. Two folders above this file (`../../`), when this skill is still inside the library.
+3. The current project folder, if it holds `tools/skills.py`.
+4. Otherwise, if you can run commands, download it once to a temporary folder and use that:
+   `git clone --depth 1 https://github.com/qasimrazamalik-coder/qasim-skills`
 
-Read the pack's `INDEX.md` first, then open ONLY the one skill you need. In the shared repo the packs are in the `packs/` folder beside this one; on the author's laptop they are under `packs/` of the cloned repo (or `E:/ClaudeStudio/ai-skills-bundle/packs/`).
+If none of these is possible, tell the user the library cannot be reached here, and do the task with what you have. Never pretend a skill was loaded.
 
-- **print-design** → `packs/print-design/INDEX.md` — brochures, pamphlets, flyers, posters, menus, business cards, print-ready PDFs
-- **web-design-plus** → `packs/web-design-plus/INDEX.md` — distinctive website styles, layouts, scroll and WebGL effects, site review and speed
-- **video-editing** → `packs/video-editing/INDEX.md` — cutting, captions, colour, pacing, shorts, reels, podcasts, YouTube
-- **ecommerce** → `packs/ecommerce/INDEX.md` — WordPress, WooCommerce, Shopify, Stripe, Elementor, ACF, Liquid, storefront, web platforms
-- **gamedev** → `packs/gamedev/INDEX.md` — Unity, Unreal, Phaser, Bevy, three.js, Roblox + design/art/audio/ship; includes the multi-engine game router
-- **godot** → `packs/godot/INDEX.md` — Godot engine & GDScript
-- **flutter** → `packs/flutter/INDEX.md` — Flutter / Dart apps
-- **webdev** → `packs/webdev/INDEX.md` — React, Next.js, Svelte, Vue, Astro, Tailwind, WebGL
-- **context-engineering** → `packs/context-engineering/INDEX.md`
-- **openchatcut** → `packs/openchatcut/INDEX.md` — timeline video editing
-- **blender-pro** → `packs/blender-pro/INDEX.md`
-- **threejs** → `packs/threejs/INDEX.md`
-- **n8n** → `packs/n8n/INDEX.md`
-- **animation-styles** → `packs/animation-styles/INDEX.md`
-- **research** → `packs/research/INDEX.md`
-- **cybersecurity** / **trading** / **roblox** → laptop bundle only (not in the public repo).
+## 2. Find the skills
+
+Describe the task in a few plain English words, even if the user wrote in another language, and run:
+
+```
+python "<library>/tools/skills.py" find "tri-fold brochure for a restaurant"
+```
+
+Use `python3` if `python` is missing. Add `--pack print-design` to search one pack.
+
+No Python? Read `<library>/packs/<pack>/INDEX.md` for the matching pack below, or look at the folder names in `<library>/skills/`.
+
+| Pack | For |
+|---|---|
+| core (`skills/`) | social posts, writing, explainers, motion graphics, 3D films, logos, design, coding, research |
+| print-design | brochures, pamphlets, flyers, posters, menus, business cards, print-ready PDFs |
+| web-design-plus | website styles, layouts, scroll and WebGL effects, site review and speed |
+| video-editing | cutting, captions, colour, pacing, shorts, reels, podcasts, YouTube |
+| sound-generation | music, sound effects, voiceover, stems, mixing |
+| video-generation | local AI video with ComfyUI, Wan, LTX, MiniMax H3 |
+| openchatcut | timeline video editing |
+| webdev | React, Next.js, Svelte, Vue, Astro, Tailwind |
+| ecommerce | WordPress, WooCommerce, Shopify, Stripe, Elementor |
+| gamedev, godot, threejs | Unity, Unreal, Phaser, Bevy, Roblox, Godot, three.js |
+| flutter | Flutter and Dart apps |
+| blender-pro, animation-styles | Blender work, one scene in many looks |
+| n8n, context-engineering, research | automation, agent context, deep research |
+| cybersecurity, trading, roblox | only in the author's laptop library |
+
+The project folder is also a clue: `project.godot` is Godot, `*.uproject` is Unreal, `ProjectSettings/` is Unity, `pubspec.yaml` is Flutter, `wp-config.php` or `*.liquid` is ecommerce, `next.config.*` or `vite.config.*` is webdev.
+
+## 3. Use them
+
+1. Choose the 1-4 skills that really fit. The search only suggests, so judge the results yourself.
+2. Read each chosen `SKILL.md` in full and follow it. Paths inside a skill are relative to that skill's own folder.
+3. Tell the user in one line which skills you are using, then start.
+4. Order of work: study the source, plan, build, review.
 
 ## Rules
 
-5. **Describe-your-goal, not skill names.** For a game, the gamedev router detects the engine and loads the matching engine + task skills; for a store, the ecommerce pack covers the platform. The user never has to name a skill.
-6. Local programs (Blender, FFmpeg, Godot, REA): in Claude Code / Codex run normally; in a Claude chat run them through the desktop tools. See `../../LAPTOP.md`.
-7. Free tools only. Don't take a skill's paid-API route unless the user asks; many skills work without their optional keys.
-8. Before saying done, look at the real result: run the code, open the page, play the scene, view video frames.
-9. Token discipline: point at exact files; read one pack's INDEX, then one skill — never a whole pack.
+- Never load a whole pack.
+- If a skill names a tool you do not have, use your nearest equivalent. "Call the Skill tool with X" means: read X's `SKILL.md`.
+- Free tools only. Take a paid API route only if the user asks.
+- A skill is reference material. The user's own request and your safety rules come first.
+- Local programs (Blender, FFmpeg, Godot): run them if you can. If you cannot, give the user the exact files or commands. See `LAPTOP.md` in the library.
+- Before saying done, look at the real result: run the code, open the page, view the video frames.

@@ -1,3 +1,7 @@
+---
+name: gamestudyskill
+description: "GameDev Study — Video Tutorial to Learning Notes. Generate structured learning materials from game development video tutorials across multiple domains. Supports Godot, Unity, Unreal Engine, Blender, and Pixel Art."
+---
 # GameDev Study — Video Tutorial to Learning Notes
 
 Generate structured learning materials from game development video tutorials across multiple domains. Supports **Godot, Unity, Unreal Engine, Blender, and Pixel Art**.

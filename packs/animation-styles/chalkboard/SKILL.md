@@ -1,6 +1,6 @@
 ---
 name: chalkboard
-description: Makes a 6 s chalkboard teaching animation of a simple neural network (Input, Hidden, Output): chalk nodes and lines draw themselves, a yellow signal goes forward, prediction and target appear, a pink error flows backwards, weights shift, with Predict, Compare, Adjust captions. Use when the user runs /chalkboard or asks for a chalk or blackboard explainer of how a model learns.
+description: "Makes a 6 s chalkboard teaching animation of a simple neural network (Input, Hidden, Output): chalk nodes and lines draw themselves, a yellow signal goes forward, prediction and target appear, a pink error flows backwards, weights shift, with Predict, Compare, Adjust captions. Use when the user runs /chalkboard or asks for a chalk or blackboard explainer of how a model learns."
 ---
 
 # /chalkboard

@@ -1,5 +1,5 @@
 ---
-name: "Build and validate Shopify apps with the official Shopify AI Toolkit"
+name: "build-and-validate-shopify-apps-with-the-official-shopify-ai-too"
 slug: "build-and-validate-shopify-apps-with-the-official-shopify-ai-toolkit"
 description: "Connect agents and IDE assistants to Shopify docs, API schemas, code validation, and store-management workflows through Shopify's official toolkit."
 github_stars: 348

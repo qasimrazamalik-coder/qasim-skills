@@ -1,17 +1,6 @@
 ---
 name: connect
-description: >
-  Use for Stripe Connect — platforms and marketplaces that onboard third-party sellers/providers,
-  route money to them, and take a cut. Covers connected-account creation (controller properties vs
-  legacy standard/express/custom types vs Accounts v2), the three charge topologies (direct /
-  destination / separate charges and transfers), application fees, onboarding (Stripe-hosted account
-  links vs embedded Connect components), KYC/verification requirements, and payouts to connected
-  accounts. Triggers — "Connect", "platform", "marketplace", "connected account", "split funds",
-  "split a payment", "pay out sellers/drivers/hosts/providers", "application fee", "platform fee",
-  "take rate/commission", "Stripe-Account header", "acct_", "on_behalf_of", "transfer_data",
-  "destination charge", "direct charge", "separate charges and transfers", "transfer", "account link",
-  "account onboarding", "embedded onboarding", "account session", "payout to seller", "KYC",
-  "requirements/currently_due", "account.updated". API version pinned 2026-06-24.dahlia.
+description: "Use for Stripe Connect — platforms and marketplaces that onboard third-party sellers/providers, route money to them, and take a cut. Covers connected-account creation (controller properties vs legacy standard/express/custom types vs Accounts v2), the three charge topologies (direct / destination / separate charges and transfers), application fees, onboarding (Stripe-hosted account links vs embedded Connect components), KYC/verification requirements, and payouts to connected accounts. Triggers — \"Connect\", \"platform\", \"marketplace\", \"connected account\", \"split funds\", \"split a payment\", \"pay out sellers/drivers/hosts/providers\", \"application fee\", \"platform fee\", \"take rate/commission\", \"Stripe-Account header\", \"acct_\", \"on_behalf_of\", \"transfer_data\", \"destination charge\", \"direct charge\", \"separate charges and transfers\", \"transfer\", \"account link\", \"account onboarding\", \"embedded onboarding\", \"account session\", \"payout to seller\", \"KYC\", \"requirements/currently_due\","
 model: sonnet
 ---
 

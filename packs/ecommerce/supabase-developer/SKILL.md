@@ -1,5 +1,5 @@
 ---
-name: Supabase Developer
+name: "supabase-developer"
 description: Build full-stack applications with Supabase (PostgreSQL, Auth, Storage, Real-time, Edge Functions). Use when implementing authentication, database design with RLS, file storage, real-time features, or serverless functions.
 version: 1.0.0
 category: backend

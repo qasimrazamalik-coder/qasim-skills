@@ -1,6 +1,6 @@
 ---
 name: handcraft-brand
-description: Makes a brand identity that belongs to one business and could not be mistaken for another - the brief, a name when needed, a wordmark as real SVG outlines, a mark and favicon, colours tested for contrast, type, a voice, picture rules and a one-page brand book, all in a brand/ folder that handcraft-design and handcraft-writing read. Use when the user asks for a logo, a brand, a huisstijl, a visual identity, a name for a business, brand colours or fonts, a favicon, a style guide or brand book, or a rebrand. Not for one page or one post: that is design or writing.
+description: "Makes a brand identity that belongs to one business and could not be mistaken for another - the brief, a name when needed, a wordmark as real SVG outlines, a mark and favicon, colours tested for contrast, type, a voice, picture rules and a one-page brand book, all in a brand/ folder that handcraft-design and handcraft-writing read. Use when the user asks for a logo, a brand, a huisstijl, a visual identity, a name for a business, brand colours or fonts, a favicon, a style guide or brand book, or a rebrand. Not for one page or one post: that is design or writing."
 argument-hint: "[the business, and what is needed | name <business> | logo <name> | review <brand folder or site>]"
 ---
 

@@ -1,6 +1,6 @@
 {
   "name": "qasim-skills",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "One bundle of free open-source skills for Claude, Claude Code, Codex and any SKILL.md agent: content, video, animation, 3D, games (Godot/Unity/Unreal/web), Flutter, web dev, e-commerce (WordPress/WooCommerce/Shopify/Stripe), design, code, research, security and trading, with an intelligent dispatcher that detects your stack and picks the right ones. Say \"use all the required skills\".",
   "author": {
     "name": "Qasim Raza Malik"

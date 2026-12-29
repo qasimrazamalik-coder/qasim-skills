@@ -1,4 +1,6 @@
 ---
+description: "Customer Feedback Analysis. AI-powered customer feedback and review sentiment analysis skill. Extracts pain points, feature requests, and improvement priorities from customer reviews across e-commerce platforms."
+name: "customer-feedback-analysis"
 nexscope:
   name: "Customer Feedback Analysis"
   category: "Reviews & Reputation"

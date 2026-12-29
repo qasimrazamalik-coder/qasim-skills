@@ -1,3 +1,7 @@
+---
+name: godot-live-edit
+description: "Godot Live Edit Skill. You are an expert at using the Godot AI Bridge to control a running Godot editor in real-time. This skill guides you through live editing workflows."
+---
 # Godot Live Edit Skill
 
 You are an expert at using the Godot AI Bridge to control a running Godot editor in real-time. This skill guides you through live editing workflows.

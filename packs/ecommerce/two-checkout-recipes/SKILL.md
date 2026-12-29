@@ -1,3 +1,7 @@
+---
+name: two-checkout-recipes
+description: "2Checkout recipes. Provider value to use in every step: two_checkout."
+---
 # 2Checkout recipes
 
 Provider value to use in every step: `two_checkout`

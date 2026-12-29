@@ -1,3 +1,7 @@
+---
+name: ecommerce-customer-retention
+description: "E-Commerce Customer Retention. Increase customer retention and repeat purchases for e-commerce businesses. Email flows, loyalty programs, subscription models, customer segmentation, and win-back strategies."
+---
 # E-Commerce Customer Retention
 
 Increase customer retention and repeat purchases for e-commerce businesses. Email flows, loyalty programs, subscription models, customer segmentation, and win-back strategies.

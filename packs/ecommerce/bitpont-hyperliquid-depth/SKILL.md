@@ -1,5 +1,5 @@
 ---
-name: "Bitpont Hyperliquid Depth Check"
+name: "bitpont-hyperliquid-depth"
 slug: "bitpont-hyperliquid-depth"
 description: "Resolve a Hyperliquid market by venue and check the visible order book for a specified size and price tolerance. Report snapshot coverage and observation time without placing an order."
 verification: "listed"

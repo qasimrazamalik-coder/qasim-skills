@@ -1,6 +1,6 @@
 ---
 name: blueprint
-description: Makes a 6 s blueprint animation of an original industrial robot arm: a cyan grid on dark blue, the base, shoulder, elbow and gripper traced as outlines with construction circles and dashed centre lines, the elbow turning slightly, then arrow-ended dimensions and labels. Use when the user runs /blueprint or asks for a technical-drawing, schematic or blueprint-style animation.
+description: "Makes a 6 s blueprint animation of an original industrial robot arm: a cyan grid on dark blue, the base, shoulder, elbow and gripper traced as outlines with construction circles and dashed centre lines, the elbow turning slightly, then arrow-ended dimensions and labels. Use when the user runs /blueprint or asks for a technical-drawing, schematic or blueprint-style animation."
 ---
 
 # /blueprint

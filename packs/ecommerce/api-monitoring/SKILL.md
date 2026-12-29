@@ -1,4 +1,6 @@
 ---
+description: "API Monitoring. AI-powered API and webhook monitoring skill for e-commerce integrations. Designs health check systems, alerting strategies, SLA reporting templates, and integration validation for e-commerce API endpoints."
+name: "api-monitoring"
 nexscope:
   name: "API Monitoring"
   category: "Monitoring & Alerts"

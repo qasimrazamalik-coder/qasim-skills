@@ -5,9 +5,9 @@
 <p align="center">
   <img src="https://img.shields.io/badge/license-MIT-7c5cff">
   <img src="https://img.shields.io/badge/core%20skills-169-2de2b6">
-  <img src="https://img.shields.io/badge/add--on%20packs-15-4da3ff">
+  <img src="https://img.shields.io/badge/add--on%20packs-17-4da3ff">
   <img src="https://img.shields.io/badge/skills%20in%20packs-3000%2B-ff8a3d">
-  <img src="https://img.shields.io/badge/works%20in-Claude%20%7C%20Claude%20Code%20%7C%20Codex-0b1020">
+  <img src="https://img.shields.io/badge/works%20in-Claude%20%7C%20Codex%20%7C%20Gemini%20%7C%20Ollama-0b1020">
   <img src="https://img.shields.io/badge/cost-%240%20free%20%26%20open--source-2de2b6">
   <img src="https://img.shields.io/badge/PRs-welcome-7c5cff">
 </p>
@@ -82,27 +82,37 @@ The ones worth knowing by name:
 
 ## Install
 
+### Claude Code, Codex / GPT, Gemini CLI and other agents
+1. Download this repo: green **Code** button → **Download ZIP**, then extract it. Or `git clone https://github.com/qasimrazamalik-coder/qasim-skills`.
+2. Put the folder where it will stay.
+3. **Windows:** double-click **`INSTALL.cmd`**. **macOS / Linux:** run `sh install.sh`. Needs Python 3.8+.
+4. Restart your AI tool and say **"use the required skills"** + your task.
+
+The installer adds **one** small skill to `~/.agents/skills` and `~/.claude/skills` and points it at this library. Your other skills are not touched, and an older copy of the same skill is backed up in `_backup/`.
+
 ### Claude (web / desktop) — plugin
-Download **`qasim-skills.plugin`** from the [latest release](../../releases) and add it:
-**Customize → Plugins → Add → Upload plugin.** Then start a new chat and say *"use all the required skills"*.
+Download **`qasim-skills.plugin`** from the [latest release](../../releases/latest) and add it under **Customize → Plugins → Add → Upload plugin**. It is small on purpose: in a chat that can run code, it downloads this library when a task needs it.
 
-### Claude Code
+### Ollama (local models)
+Start Ollama, then double-click **`OLLAMA-CHAT.cmd`** and type your task, or run:
 ```bash
-# clone and copy the core skills into your skills folder
-git clone https://github.com/qasimrazamalik-coder/qasim-skills
-cp -r qasim-skills/skills/* ~/.claude/skills/        # macOS / Linux
-# Windows PowerShell:
-Copy-Item qasim-skills\skills\* "$env:USERPROFILE\.claude\skills\" -Recurse
+python tools/skills.py ollama "make a tri-fold brochure for a cafe" --model qwen3:8b
+```
+A local model reads the skill and writes the answer. It cannot run programs by itself.
+
+### Any other chat AI
+```bash
+python tools/skills.py prompt "your task"
+```
+Paste the result into the chat. An agent that opens this folder reads `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` by itself.
+
+### Find and check skills
+```bash
+python tools/skills.py find "remove silence from a video"
+python tools/skills.py check      # confirms every skill can be found and read
 ```
 
-### Codex / GPT
-```bash
-cp -r qasim-skills/skills/* ~/.agents/skills/         # Codex reads ~/.agents/skills
-```
-
-Then, in any of them: **"use all the required skills"** + your task.
-
-> The `packs/` folder stays next to `skills/`. The dispatcher reads a pack only when your task needs it.
+> Keep `packs/`, `skills/` and `tools/` together. After adding skills of your own, run `python tools/skills.py index`.
 
 ## What's inside
 
@@ -124,12 +134,14 @@ Opened only when the task needs them:
 | Pack | Skills | For |
 |---|---|---|
 | ecommerce | 1438 | WordPress, WooCommerce, Shopify, Stripe, Elementor, ACF, Liquid, storefront + web platforms |
-| gamedev | 1169 | Unity, Unreal, Phaser, Bevy, three.js, Roblox + design / art / audio / Steam & itch ship workflows |
+| gamedev | 1159 | Unity, Unreal, Phaser, Bevy, three.js, Roblox + design / art / audio / Steam & itch ship workflows |
 | flutter | 210 | Flutter / Dart app development |
 | godot | 156 | Godot engine & GDScript |
 | context-engineering | 68 | Agent context & prompt engineering |
 | web-design-plus | 122 | Distinctive website styles, layouts, scroll and WebGL effects, site review and speed |
 | video-editing | 81 | Cutting, captions, colour, pacing, shorts, reels, podcasts, YouTube |
+| video-generation | 15 | Local AI video with ComfyUI, Wan, LTX, MiniMax H3 |
+| sound-generation | 8 | Music, sound effects, voiceover, stems, mixing |
 | print-design | 14 | Brochures, pamphlets, flyers, posters, menus, business cards, print-ready PDFs |
 | webdev | 40 | React, Next.js, Svelte, Vue, Astro, Tailwind, WebGL |
 | openchatcut | 32 | Timeline video editing |
