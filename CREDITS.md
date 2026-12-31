@@ -385,3 +385,4 @@ Licence texts, where provided, are in `licenses/` and inside each skill folder. 
 - [ashraful1971/kokoro](https://github.com/ashraful1971/kokoro) — MIT
 - [leemysw/yovoice](https://github.com/leemysw/yovoice) — Apache-2.0
 - [zysilm/ai-video-producer-skill](https://github.com/zysilm/ai-video-producer-skill) — MIT
+- [dkaraush/tinyasr](https://github.com/dkaraush/tinyasr) — Apache-2.0 (downloaded and run by skills/tinyasr-voice; not included here)
