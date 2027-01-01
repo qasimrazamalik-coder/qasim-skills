@@ -78,7 +78,7 @@ The ones worth knowing by name:
 | **geo-sleuth** / **forenskill** | Find where a photo was taken; forensic disk analysis. |
 | **agent-browser** | Drive a real browser from the agent. |
 | **motion-forge** *(author's own)* | Motion-graphics production skill. |
-| **tinyasr-voice** *(author's own)* | Offline speech to text, subtitles and translation help in 75 languages, with Telegram's TinyASR. |
+| **tinyasr-voice** *(author's own)* | Offline speech to text in 75 languages, translation, Pashto, voices, speaker names and two-language subtitles, with Telegram's TinyASR. |
 | **seadive** *(author's own)* | Open-source computer-use agent. |
 
 ## Install
